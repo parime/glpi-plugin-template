@@ -9,6 +9,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Modifié
 
+- Charte, section 7 : analyse SonarQube Cloud obligatoire (parime/glpi-plugin-security#62). Le
+  modèle a son workflow `sonar.yml`, son `sonar-project.properties`, la couverture des sources
+  `src` dans `phpunit.xml.dist` et les badges dans les README.
 - Charte, sections 9 et 9 bis : l'encadré « Version du plugin » est le premier bloc affiché de la
   page de configuration, tout en haut de son premier onglet (seuls l'aide de page et la barre
   d'onglets le précèdent), vérifié par l'écart `config-version-premier` des contrôles communs

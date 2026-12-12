@@ -1,5 +1,11 @@
 # glpi-plugin-template
 
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Coverage](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Reliability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Security](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Maintainability](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+
 GLPI (11 and 12) plugin template by parime. A new plugin starts compliant with the
 [common plugin charter](CHARTE.md) (in French: licence, translations, security, structure, logic,
 visual rules, menus, documentation, release) and with the common security checks

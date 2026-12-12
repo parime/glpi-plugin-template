@@ -142,7 +142,13 @@ Jobs attendus dans la CI de chaque plugin (en plus de `security.yml`) : CI offic
 12), style (**PHP-CS-Fixer** avec `@PSR12`, lignes de 120 caractères au plus), **PHPUnit** unitaire
 et intégration, traductions complètes, et CHANGELOG modifié dans chaque PR. Les points d'entrée, la
 matrice d'accès et les exigences marketplace (SQL brut, Twig) sont vérifiés par `security.yml`. PHPCS reste admis là où il est déjà en place. Un niveau PHPStan ne baisse
-jamais : un faux positif s'ignore ligne par ligne avec sa raison. *auto : CI du plugin*
+jamais : un faux positif s'ignore ligne par ligne avec sa raison. **Analyse SonarQube Cloud** : workflow `sonar.yml` qui
+appelle le workflow commun de glpi-plugin-security (tests unitaires avec pcov, rapport clover,
+rapports des tests d'intégration en artefact s'il y en a), `sonar-project.properties` à la racine
+(clé `parime_<dépôt>`, organisation, sources `src`, exclusions, tests, version de PHP), secret
+`SONAR_TOKEN` du dépôt transmis par l'appel, analyse automatique désactivée dans le projet
+SonarQube Cloud, et badges (barrière qualité, couverture, fiabilité, sécurité, maintenabilité) en
+tête du README. Sans jeton, le job passe sans analyse. *auto : CI du plugin*
 
 ## 8. Interface et visuel
 

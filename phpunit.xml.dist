@@ -11,4 +11,10 @@
             <directory>tests/Unit</directory>
         </testsuite>
     </testsuites>
+    <!-- Sources mesurées par la couverture (pcov, analyse SonarQube Cloud, charte section 7). -->
+    <source>
+        <include>
+            <directory>src</directory>
+        </include>
+    </source>
 </phpunit>

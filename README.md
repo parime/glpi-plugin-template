@@ -1,5 +1,11 @@
 # glpi-plugin-template
 
+[![Barrière qualité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Couverture](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=coverage)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Fiabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=reliability_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Sécurité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=security_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+[![Maintenabilité](https://sonarcloud.io/api/project_badges/measure?project=parime_glpi-plugin-template&metric=sqale_rating)](https://sonarcloud.io/summary/new_code?id=parime_glpi-plugin-template)
+
 Modèle de plugin GLPI (11 et 12) de parime, conforme dès le départ à la
 **[charte commune des plugins](CHARTE.md)** (licence, traductions, sécurité, structure, logique,
 visuel, menus, documentation, publication) et avec les contrôles de sécurité communs déjà branchés
