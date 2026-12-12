@@ -142,7 +142,13 @@ Jobs attendus dans la CI de chaque plugin (en plus de `security.yml`) : CI offic
 12), style (**PHP-CS-Fixer** avec `@PSR12`, lignes de 120 caractères au plus), **PHPUnit** unitaire
 et intégration, traductions complètes, et CHANGELOG modifié dans chaque PR. Les points d'entrée, la
 matrice d'accès et les exigences marketplace (SQL brut, Twig) sont vérifiés par `security.yml`. PHPCS reste admis là où il est déjà en place. Un niveau PHPStan ne baisse
-jamais : un faux positif s'ignore ligne par ligne avec sa raison. *auto : CI du plugin*
+jamais : un faux positif s'ignore ligne par ligne avec sa raison. **Analyse SonarQube Cloud** : workflow `sonar.yml` qui
+appelle le workflow commun de glpi-plugin-security (tests unitaires avec pcov, rapport clover,
+rapports des tests d'intégration en artefact s'il y en a), `sonar-project.properties` à la racine
+(clé `parime_<dépôt>`, organisation, sources `src`, exclusions, tests, version de PHP), secret
+`SONAR_TOKEN` du dépôt transmis par l'appel, analyse automatique désactivée dans le projet
+SonarQube Cloud, et badges (barrière qualité, couverture, fiabilité, sécurité, maintenabilité) en
+tête du README. Sans jeton, le job passe sans analyse. *auto : CI du plugin*
 
 ## 8. Interface et visuel
 
@@ -250,6 +256,32 @@ l'état de son réglage à `status()`.
 | `AGENTS.md` | Attribution, règles de contribution, lien vers cette charte | auto : charte |
 | `SECURITY.md`, `NOTICE`, `CITATION.cff` | Signalement privé ; titulaire ; citation | auto : charte |
 | `ROADMAP.md`, `ARCHITECTURE.md`, guide utilisateur (`USER_GUIDE.md` ou `docs/`) | Conseillés dès que le plugin dépasse quelques écrans | revue |
+
+### Badges du README (même jeu, même ordre, dans tous les dépôts)
+
+Une seule ligne de badges, juste sous le titre de `README.md` et `README.en.md`, dans cet ordre.
+Un badge n'y figure que s'il renseigne un visiteur ou un administrateur GLPI qui choisit un plugin.
+
+| Ordre | Badge | Pourquoi |
+|---|---|---|
+| 1 | Licence (GPLv3, shields.io) | Conditions de réutilisation, premier critère d'adoption en entreprise. |
+| 2 | PHP minimal (8.2+), plugins seulement | Dit tout de suite si le serveur GLPI peut l'exécuter. |
+| 3 | GLPI (11 \| 12), plugins seulement | Versions de GLPI prises en charge, critère de compatibilité direct. |
+| 4 | CI (statut du workflow principal sur la branche par défaut) | Montre que les tests passent aujourd'hui, pas seulement à la dernière version. |
+| 5 | Version (dernière release GitHub) | Activité du projet et numéro à installer ; omis tant qu'il n'y a aucune release. |
+| 6 | Téléchargements (total des releases), plugins publiés | Indice d'usage réel ; omis sans archive publiée. |
+| 7 | Barrière qualité SonarQube Cloud | Verdict global sur le nouveau code, mis à jour à chaque analyse. |
+| 8 | Couverture SonarQube Cloud | Part du code exercée par les tests (pcov). |
+| 9 | Sécurité SonarQube Cloud | Note des vulnérabilités détectées, critère clé pour un outil d'administration. |
+| 10 | Fiabilité SonarQube Cloud | Note des bogues détectés. |
+| 11 | Maintenabilité SonarQube Cloud | Dette technique, indice de pérennité du plugin. |
+| 12 | Traduction Weblate, si le dépôt y est | Langues disponibles et moyen de contribuer. |
+
+Retirés : badges redondants (deux versions, deux licences), décoratifs ou toujours identiques
+(« made with », « PRs welcome »), cassés (release absente). À ajouter quand ils existent :
+OpenSSF Scorecard, lien vers la fiche du plugin dans le marketplace GLPI. Un dépôt qui n'est pas
+un plugin omet PHP, GLPI et les téléchargements et garde l'ordre des autres. *auto : avertissement
+de `check-readme-badges.py` (glpi-plugin-security)*
 
 ## 11. Publication
 

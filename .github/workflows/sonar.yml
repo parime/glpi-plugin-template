@@ -1,0 +1,29 @@
+# Analyse SonarQube Cloud (charte section 7) par le workflow commun de parime/glpi-plugin-security :
+# fiabilité, sécurité, maintenabilité, doublons et couverture des tests unitaires (pcov).
+# Réglages : sonar-project.properties. SONAR_TOKEN : secret du dépôt ; sans lui (avant la
+# configuration, PR d'un fork, Dependabot), le job passe en vert avec un avis, sans analyse.
+name: SonarQube Cloud
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  sonar:
+    # Commit de parime/glpi-plugin-security#63, à remplacer par l'étiquette v1.14.0 une fois publiée.
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@07ea58ddb2c6e554f5a7f2d787ba10a56178db55
+    secrets:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+    with:
+      # Modèle sans composer.json : PHPUnit 11 installé à part (un plugin avec composer.json et
+      # tests/Unit n'a pas besoin de cette entrée).
+      unit-command: composer global require --quiet phpunit/phpunit:^11 && "$(composer global config bin-dir --absolute --quiet)/phpunit"
