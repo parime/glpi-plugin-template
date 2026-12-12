@@ -12,6 +12,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 - Charte, section 7 : analyse SonarQube Cloud obligatoire (parime/glpi-plugin-security#62). Le
   modèle a son workflow `sonar.yml`, son `sonar-project.properties`, la couverture des sources
   `src` dans `phpunit.xml.dist` et les badges dans les README.
+- Charte, section 10 : jeu commun de badges du README (licence, PHP, GLPI, CI, version,
+  téléchargements, SonarQube Cloud, Weblate), même ordre dans tous les dépôts, une ligne de
+  justification par badge.
 - Charte, sections 9 et 9 bis : l'encadré « Version du plugin » est le premier bloc affiché de la
   page de configuration, tout en haut de son premier onglet (seuls l'aide de page et la barre
   d'onglets le précèdent), vérifié par l'écart `config-version-premier` des contrôles communs

@@ -257,6 +257,32 @@ l'état de son réglage à `status()`.
 | `SECURITY.md`, `NOTICE`, `CITATION.cff` | Signalement privé ; titulaire ; citation | auto : charte |
 | `ROADMAP.md`, `ARCHITECTURE.md`, guide utilisateur (`USER_GUIDE.md` ou `docs/`) | Conseillés dès que le plugin dépasse quelques écrans | revue |
 
+### Badges du README (même jeu, même ordre, dans tous les dépôts)
+
+Une seule ligne de badges, juste sous le titre de `README.md` et `README.en.md`, dans cet ordre.
+Un badge n'y figure que s'il renseigne un visiteur ou un administrateur GLPI qui choisit un plugin.
+
+| Ordre | Badge | Pourquoi |
+|---|---|---|
+| 1 | Licence (GPLv3, shields.io) | Conditions de réutilisation, premier critère d'adoption en entreprise. |
+| 2 | PHP minimal (8.2+), plugins seulement | Dit tout de suite si le serveur GLPI peut l'exécuter. |
+| 3 | GLPI (11 \| 12), plugins seulement | Versions de GLPI prises en charge, critère de compatibilité direct. |
+| 4 | CI (statut du workflow principal sur la branche par défaut) | Montre que les tests passent aujourd'hui, pas seulement à la dernière version. |
+| 5 | Version (dernière release GitHub) | Activité du projet et numéro à installer ; omis tant qu'il n'y a aucune release. |
+| 6 | Téléchargements (total des releases), plugins publiés | Indice d'usage réel ; omis sans archive publiée. |
+| 7 | Barrière qualité SonarQube Cloud | Verdict global sur le nouveau code, mis à jour à chaque analyse. |
+| 8 | Couverture SonarQube Cloud | Part du code exercée par les tests (pcov). |
+| 9 | Sécurité SonarQube Cloud | Note des vulnérabilités détectées, critère clé pour un outil d'administration. |
+| 10 | Fiabilité SonarQube Cloud | Note des bogues détectés. |
+| 11 | Maintenabilité SonarQube Cloud | Dette technique, indice de pérennité du plugin. |
+| 12 | Traduction Weblate, si le dépôt y est | Langues disponibles et moyen de contribuer. |
+
+Retirés : badges redondants (deux versions, deux licences), décoratifs ou toujours identiques
+(« made with », « PRs welcome »), cassés (release absente). À ajouter quand ils existent :
+OpenSSF Scorecard, lien vers la fiche du plugin dans le marketplace GLPI. Un dépôt qui n'est pas
+un plugin omet PHP, GLPI et les téléchargements et garde l'ordre des autres. *auto : avertissement
+de `check-readme-badges.py` (glpi-plugin-security)*
+
 ## 11. Publication
 
 - Version dans `setup.php` (`PLUGIN_<CLÉ>_VERSION`) ; sa modification fusionnée dans la branche
