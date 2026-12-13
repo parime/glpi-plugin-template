@@ -7,6 +7,15 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+### Sécurité
+
+- Client HTTP commun (`src/Compat/Http.php`) : respecte la liste GLPI_SERVERSIDE_URL_ALLOWLIST de
+  GLPI 11 (protocole et hôte ; le port n'est pas contrôlé, pour ne pas couper les connecteurs
+  existants). Une adresse refusée n'est jamais appelée (exception de code `ERROR_URL_NOT_ALLOWED`,
+  message traduit du cœur), comme pour les webhooks et flux RSS de GLPI. GLPI 12 n'a plus cette
+  liste (son client applique sa propre politique). Conforme à la règle commune
+  `glpi-outgoing-http-without-url-allowlist` de glpi-plugin-security.
+
 ### Modifié
 
 - CI : tests d'intégration dans un vrai GLPI 11 (`tests/Integration`, `phpunit-integration.xml.dist`,
