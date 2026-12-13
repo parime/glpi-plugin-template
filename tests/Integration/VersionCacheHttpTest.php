@@ -69,6 +69,25 @@ final class VersionCacheHttpTest extends IntegrationTestCase
         $this->assertIsArray($missing['headers']);
 
         $this->expectException(\Throwable::class);
-        Http::get('http://127.0.0.1:1/', [], 2);
+        Http::get('http://monplugin-test.invalid/', [], 2);
+    }
+
+    public function testUrlRefusedByGlpiAllowlistIsNeverFetched(): void
+    {
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            $this->markTestSkipped('GLPI 12: no GLPI_SERVERSIDE_URL_ALLOWLIST, the core HttpClient applies its own policy.');
+        }
+
+        // La liste par défaut du cœur refuse un port explicite : refus avant tout accès réseau.
+        $url = 'https://allowlist.example.test:8443/version.json';
+        $this->assertFalse(Http::isAllowedByGlpi($url));
+        $this->assertTrue(Http::isAllowedByGlpi('https://example.test/version.json'));
+
+        try {
+            Http::get($url, [], 2);
+            $this->fail('An URL refused by GLPI_SERVERSIDE_URL_ALLOWLIST must not be fetched.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame(Http::ERROR_URL_NOT_ALLOWED, $e->getCode());
+        }
     }
 }
