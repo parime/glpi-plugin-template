@@ -78,11 +78,24 @@ final class VersionCacheHttpTest extends IntegrationTestCase
             $this->markTestSkipped('GLPI 12: no GLPI_SERVERSIDE_URL_ALLOWLIST, the core HttpClient applies its own policy.');
         }
 
-        // La liste par défaut du cœur refuse un port explicite : refus avant tout accès réseau.
-        $url = 'https://allowlist.example.test:8443/version.json';
-        $this->assertFalse(Http::isAllowedByGlpi($url));
-        $this->assertTrue(Http::isAllowedByGlpi('https://example.test/version.json'));
+        // Le port n'est pas contrôlé : un connecteur sur un port explicite reste joignable.
+        $this->assertTrue(Http::isAllowedByGlpi('https://allowlist.example.test:8443/version.json'));
+        $this->assertTrue(Http::isAllowedByGlpi('https://user:secret@allowlist.example.test/version.json'));
+        $this->assertSame(
+            'https://allowlist.example.test/version.json?a=1',
+            Http::withoutPortAndCredentials('https://user:secret@allowlist.example.test:8443/version.json?a=1')
+        );
 
+        // Liste restreinte par l'administrateur : un autre hôte est refusé, avec ou sans port.
+        $allowlist = ['#^https://only\.example\.test/#'];
+        $this->assertTrue(Http::isAllowedByGlpi('https://only.example.test:9443/api', $allowlist));
+        $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test/api', $allowlist));
+        $this->assertFalse(Http::isAllowedByGlpi('https://other.example.test:9443/api', $allowlist));
+        $this->assertFalse(Http::isAllowedByGlpi('http://only.example.test/api', $allowlist));
+
+        // Protocole refusé par la liste par défaut : exception, avant tout accès réseau.
+        $url = 'ftp://allowlist.example.test/version.json';
+        $this->assertFalse(Http::isAllowedByGlpi($url));
         try {
             Http::get($url, [], 2);
             $this->fail('An URL refused by GLPI_SERVERSIDE_URL_ALLOWLIST must not be fetched.');

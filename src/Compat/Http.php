@@ -70,12 +70,46 @@ final class Http
     /**
      * GLPI 11 : l'adresse est-elle acceptée par la liste d'adresses autorisées côté serveur
      * (GLPI_SERVERSIDE_URL_ALLOWLIST, config/local_define.php) ? Toujours vrai en GLPI 12, qui n'a plus
-     * Toolbox::isUrlSafe(). La liste par défaut refuse un port explicite et des identifiants dans
-     * l'adresse. Redirections jamais suivies : aucune autre adresse n'est jointe.
+     * Toolbox::isUrlSafe(). Seuls le protocole, l'hôte, le chemin et la requête sont confrontés à
+     * la liste (copie de l'adresse sans port ni identifiants) : un connecteur configuré sur un port
+     * explicite reste joignable, la requête part toujours vers l'adresse complète. Redirections
+     * jamais suivies : aucune autre adresse n'est jointe.
+     *
+     * @param array<string>|null $allowlist null : la liste de l'administrateur (tests : liste fournie).
      */
-    public static function isAllowedByGlpi(string $url): bool
+    public static function isAllowedByGlpi(string $url, ?array $allowlist = null): bool
     {
-        return !method_exists(\Toolbox::class, 'isUrlSafe') || \Toolbox::isUrlSafe($url);
+        if (!method_exists(\Toolbox::class, 'isUrlSafe')) {
+            return true;
+        }
+        $normalized = self::withoutPortAndCredentials($url);
+        if ($normalized === null) {
+            return false;
+        }
+
+        return $allowlist === null
+            ? \Toolbox::isUrlSafe($normalized)
+            : \Toolbox::isUrlSafe($normalized, $allowlist);
+    }
+
+    /**
+     * Adresse reconstruite en protocole://hôte[/chemin][?requête], sans port ni identifiants ;
+     * null si elle n'a ni protocole ni hôte.
+     */
+    public static function withoutPortAndCredentials(string $url): ?string
+    {
+        $parts = parse_url(trim($url));
+        if (!is_array($parts) || empty($parts['scheme']) || empty($parts['host'])) {
+            return null;
+        }
+        $host = $parts['host'];
+        if (str_contains($host, ':') && !str_starts_with($host, '[')) {
+            $host = '[' . $host . ']';
+        }
+
+        return strtolower($parts['scheme']) . '://' . $host
+            . ($parts['path'] ?? '')
+            . (isset($parts['query']) ? '?' . $parts['query'] : '');
     }
 
     /**
