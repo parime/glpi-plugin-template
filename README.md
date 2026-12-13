@@ -23,7 +23,7 @@ visuel, menus, documentation, publication) et avec les contrôles de sécurité 
 | 18 langues, msgid en anglais, `.pot`, variantes régionales | `locales/`, `.github/scripts/sync-locale-variants.sh` |
 | Licence et attribution | `LICENSE`, `NOTICE`, `CITATION.cff`, `AGENTS.md`, `tools/HEADER` |
 | Documentation | `README.md`, `README.en.md`, `CHANGELOG.md`, `SECURITY.md` |
-| CI | `.github/workflows/ci.yml` (syntaxe PHP 8.2 à 8.5, PHPUnit, traductions), `security.yml` (contrôles communs) |
+| CI | `.github/workflows/ci.yml` (syntaxe PHP 8.2 à 8.5, PHPUnit unitaire, PHPUnit d'intégration dans un vrai GLPI avec couverture : `tests/Integration`, `phpunit-integration.xml.dist`, traductions, analyse SonarQube Cloud), `security.yml` (contrôles communs) |
 
 ## Démarrer un plugin
 
