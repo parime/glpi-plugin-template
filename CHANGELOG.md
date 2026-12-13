@@ -9,6 +9,16 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Modifié
 
+- CI : tests d'intégration dans un vrai GLPI 11 (`tests/Integration`, `phpunit-integration.xml.dist`,
+  job `integration` de `ci.yml`, GLPI démarré par le script commun `start-glpi.sh`) avec couverture
+  pcov publiée en artefact, et analyse SonarQube Cloud déplacée dans le job `sonar` de `ci.yml`
+  (`needs: integration`, entrées `coverage-artifacts` et `coverage-source-root`), comme AssetSign :
+  configuration, droits, menu, onglet des profils, cache de la version et client HTTP comptent
+  désormais dans la couverture. `.github/workflows/sonar.yml` supprimé. Passe des tests
+  d'intégration en français des contrôles communs activée (`integration-command`). Charte,
+  section 7, mise à jour. `phpunit-integration.xml.dist` et `sonar-project.properties` exclus de
+  l'archive publiée (`export-ignore`).
+
 - Charte, section 7 : analyse SonarQube Cloud obligatoire (parime/glpi-plugin-security#62). Le
   modèle a son workflow `sonar.yml`, son `sonar-project.properties`, la couverture des sources
   `src` dans `phpunit.xml.dist` et les badges dans les README.
