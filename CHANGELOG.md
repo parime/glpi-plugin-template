@@ -18,6 +18,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Modifié
 
+- CI : gettext et les autres paquets sont installés même quand un dépôt tiers du runner GitHub
+  (packages.microsoft.com, 403 sur Ubuntu 26.04) fait échouer `apt-get update` ; contrôles communs
+  passés à v1.15.1 (même correctif dans les tests d'intégration).
 - CI : tests d'intégration dans un vrai GLPI 11 (`tests/Integration`, `phpunit-integration.xml.dist`,
   job `integration` de `ci.yml`, GLPI démarré par le script commun `start-glpi.sh`) avec couverture
   pcov publiée en artefact, et analyse SonarQube Cloud déplacée dans le job `sonar` de `ci.yml`

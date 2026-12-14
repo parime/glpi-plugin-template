@@ -44,7 +44,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
       - name: "Installe gettext"
-        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends gettext
+        run: sudo apt-get update -qq || true; sudo apt-get install -y --no-install-recommends gettext
       # Le .pot est la source unique des traductions (charte section 2 bis). Le régénérer avec
       # vendor/bin/extract-locales (composer require --dev glpi-project/tools) puis le versionner.
       - name: "Variantes régionales à jour"
@@ -136,7 +136,7 @@ jobs:
     needs: integration
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
     # Commit de parime/glpi-plugin-security, à remplacer par l'étiquette v1.14.0 une fois publiée.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.0
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.1
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
