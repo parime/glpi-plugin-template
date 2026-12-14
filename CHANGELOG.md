@@ -18,6 +18,9 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Modifié
 
+- CI : scripts communs du job `integration` (`start-glpi.sh`) épinglés sur le commit de
+  glpi-plugin-security v1.15.1, même version que `security.yml` et le job `sonar` (ils restaient
+  sur un commit antérieur à v1.14.0).
 - CI : gettext et les autres paquets sont installés même quand un dépôt tiers du runner GitHub
   (packages.microsoft.com, 403 sur Ubuntu 26.04) fait échouer `apt-get update` ; contrôles communs
   passés à v1.15.1 (même correctif dans les tests d'intégration).
