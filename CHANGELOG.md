@@ -9,6 +9,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Sécurité
 
+- Contrôles de sécurité communs v1.15.2 (parime/glpi-plugin-security#71) : la règle
+  `glpi-outgoing-http-without-url-allowlist` ne signale plus `Toolbox::callCurl()` appelé avec
+  `check_url_safeness` à `true`, déjà contrôlé par GLPI ; `security.yml`, le job `sonar` et les
+  scripts communs du job `integration` (commit de l'étiquette v1.15.2) suivent cette version.
 - Client HTTP commun (`src/Compat/Http.php`) : respecte la liste GLPI_SERVERSIDE_URL_ALLOWLIST de
   GLPI 11 (protocole et hôte ; le port n'est pas contrôlé, pour ne pas couper les connecteurs
   existants). Une adresse refusée n'est jamais appelée (exception de code `ERROR_URL_NOT_ALLOWED`,
