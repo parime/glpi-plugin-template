@@ -116,6 +116,49 @@ final class PluginVersionTest extends TestCase
         new PluginVersion('monplugin', 'parime/../../evil?x=1', '1.0.0');
     }
 
+    public function testInvalidPluginKeyIsRefused(): void
+    {
+        // La clé compose le nom de l'entrée du cache : jamais de caractère hors [a-z0-9].
+        $this->expectException(\InvalidArgumentException::class);
+        new PluginVersion('mon-plugin/../x', 'parime/glpi-plugin-template', '1.0.0');
+    }
+
+    public function testAssetsThatAreNotAListGiveNoDownloadLink(): void
+    {
+        $this->responses = [[
+            'status'  => 200,
+            'headers' => [],
+            'body'    => (string) json_encode([
+                'tag_name' => 'v2.0.0',
+                'html_url' => 'https://github.com/parime/glpi-plugin-template/releases/tag/v2.0.0',
+                'assets'   => 'monplugin-v2.0.0.tar.bz2',
+            ]),
+        ]];
+        $status = $this->checker()->status();
+        self::assertSame(PluginVersion::STATE_UPDATE_AVAILABLE, $status['state']);
+        self::assertNull($status['download_url']);
+    }
+
+    public function testUninstallSurvivesAnUnavailableCache(): void
+    {
+        $previous = $GLOBALS['GLPI_CACHE'] ?? null;
+        $GLOBALS['GLPI_CACHE'] = new class () {
+            public int $deletes = 0;
+
+            public function delete(string $key): bool
+            {
+                $this->deletes++;
+                throw new \RuntimeException('cache down: ' . $key);
+            }
+        };
+        try {
+            PluginVersion::uninstall('monplugin');
+            self::assertSame(1, $GLOBALS['GLPI_CACHE']->deletes, 'suppression tentée, erreur absorbée');
+        } finally {
+            $GLOBALS['GLPI_CACHE'] = $previous;
+        }
+    }
+
     public function testUpdateAvailableWithLinks(): void
     {
         $this->responses = [self::release('v1.3.0')];

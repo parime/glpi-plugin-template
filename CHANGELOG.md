@@ -22,6 +22,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Modifié
 
+- Tests et CI (#31) : le job `integration` mesure la couverture sur GLPI 11 et sur GLPI 12 (le
+  code propre à GLPI 12, comme `Compat\Http::getWithGlpi12()`, n'était jamais mesuré) ; sous
+  GLPI 12, le contexte HTTP du plugin est autorisé vers les réseaux privés le temps des tests
+  (`GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS`), pour appeler le GLPI de test
+  lui-même. Nouveaux tests : adresse sans hôte refusée, clé de plugin invalide, archives absentes
+  de la réponse de GitHub, cache indisponible à la désinstallation.
 - CI : scripts communs du job `integration` (`start-glpi.sh`) épinglés sur le commit de
   glpi-plugin-security v1.15.1, même version que `security.yml` et le job `sonar` (ils restaient
   sur un commit antérieur à v1.14.0).

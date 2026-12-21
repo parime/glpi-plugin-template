@@ -64,14 +64,24 @@ jobs:
           done
           exit $status
 
-  # Tests d'intégration (tests/Integration, phpunit-integration.xml.dist) dans un vrai GLPI 11
-  # démarré par le script commun de glpi-plugin-security, plugin installé et actif. La couverture
+  # Tests d'intégration (tests/Integration, phpunit-integration.xml.dist) dans un vrai GLPI 11 et
+  # un vrai GLPI 12 démarrés par le script commun de glpi-plugin-security, plugin installé et actif.
+  # Les deux versions : le code propre à GLPI 12 (Compat\Http::getWithGlpi12()...) n'est mesuré
+  # que là. La couverture
   # (pcov) est publiée en artefact coverage-integration-* pour le job sonar ci-dessous : sans elle,
   # SonarQube Cloud ne voit que les tests unitaires et compte comme non couvert tout le code qui
   # a besoin de GLPI (configuration, droits, menu, onglets).
   integration:
-    name: "PHPUnit (intégration, GLPI 11, couverture)"
+    name: "PHPUnit (intégration, GLPI ${{ matrix.glpi }}, couverture)"
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - glpi: "11"
+            image: glpi/glpi:11.0.11
+          - glpi: "12"
+            image: glpi/glpi:12.0.1
     env:
       # Clé du plugin : dossier dans plugins/ (à remplacer avec « monplugin » partout ailleurs).
       PLUGIN_KEY: monplugin
@@ -87,8 +97,18 @@ jobs:
           ref: 70bd04caf01125a5658308c2b19dc9e9e08e62cc # v1.15.2
           path: security
           persist-credentials: false
-      - name: "GLPI 11 officiel (MariaDB, auto-installation)"
-        run: bash security/checks/start-glpi.sh
+      - name: "GLPI ${{ matrix.glpi }} officiel (MariaDB, auto-installation)"
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: bash security/checks/start-glpi.sh "$IMAGE"
+      # GLPI 12 refuse les réseaux privés (dont localhost) sauf pour les contextes que
+      # l'administrateur autorise : le test des appels HTTP sortants vise le GLPI de test lui-même.
+      - name: "GLPI 12 : contexte HTTP du plugin autorisé vers les réseaux privés (tests)"
+        if: matrix.glpi == '12'
+        run: |
+          docker exec -u root glpisec sh -c 'f=/var/glpi/config/local_define.php; [ -f "$f" ] || echo "<?php" > "$f"; \
+            printf "%s\n" "defined(\"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS\") || define(\"GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS\", [\"Agent\", \"Auth\", \"GlpiPlugin\\\\Monplugin\\\\Menu\"]);" >> "$f"; \
+            chown www-data:www-data "$f"; cat "$f"'
       - name: "Installe et active le plugin"
         run: |
           docker cp plugin/. "glpisec:/var/www/glpi/plugins/$PLUGIN_KEY"
@@ -116,7 +136,7 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 (SHA pinned)
         with:
-          name: coverage-integration-${{ env.PLUGIN_KEY }}
+          name: coverage-integration-${{ env.PLUGIN_KEY }}-glpi${{ matrix.glpi }}
           path: coverage-clover.xml
           if-no-files-found: ignore
           retention-days: 3
