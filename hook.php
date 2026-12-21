@@ -16,6 +16,7 @@
  */
 
 use GlpiPlugin\Monplugin\Config;
+use GlpiPlugin\Monplugin\Install\InitialRights;
 use GlpiPlugin\Monplugin\PluginVersion;
 
 /**
@@ -28,7 +29,9 @@ use GlpiPlugin\Monplugin\PluginVersion;
 
 function plugin_monplugin_install(): bool
 {
-    ProfileRight::addProfileRights(['plugin_monplugin']);
+    // Droits créés à la première installation seulement, et accordés au Super-Admin et au profil
+    // de la personne qui installe (#33) ; une mise à jour garde les réglages des profils.
+    InitialRights::install();
 
     return true;
 }

@@ -7,6 +7,16 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+### Corrigé
+
+- **Droits à la première installation** (#33, relevé sur glpi-telephony-inventory#32) : juste après
+  l'activation, aucun profil n'avait le droit du plugin, pas même Super-Admin ; le menu restait
+  invisible et les pages répondaient 403. `src/Install/InitialRights.php` crée le droit à 0 pour
+  tous les profils puis l'accorde en entier au profil Super-Admin et au profil actif de la personne
+  qui installe (menu visible sans se reconnecter). Une installation rejouée (mise à jour) ne modifie
+  plus rien, et n'échoue plus sur la clé unique de `glpi_profilerights`. Test d'intégration
+  `tests/Integration/InitialRightsTest.php` ; règle ajoutée à la charte (section 4).
+
 ### Sécurité
 
 - Contrôles de sécurité communs v1.15.2 (parime/glpi-plugin-security#71) : la règle
