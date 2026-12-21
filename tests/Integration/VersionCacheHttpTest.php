@@ -59,8 +59,14 @@ final class VersionCacheHttpTest extends IntegrationTestCase
 
     public function testHttpReturnsStatusCodesAndThrowsOnNetworkFailure(): void
     {
-        if (class_exists(\Glpi\Toolbox\HttpClient::class)) {
-            $this->markTestSkipped('GLPI 12: the core client refuses localhost (private network) by design.');
+        // GLPI 12 refuses private networks unless the administrator allows the plugin context in
+        // GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS (the CI does so for this test).
+        if (
+            class_exists(\Glpi\Toolbox\HttpClient::class)
+            && !in_array(Http::CONTEXT, (array) (defined('GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS')
+                ? constant('GLPI_SERVERSIDE_URL_ALLOWED_PRIVATE_NETWORKS_CONTEXTS') : []), true)
+        ) {
+            $this->markTestSkipped('GLPI 12: the plugin context is not allowed to reach private networks here.');
         }
 
         $missing = Http::get('http://localhost/plugins/monplugin/front/does-not-exist.php', [], 5);
@@ -70,6 +76,17 @@ final class VersionCacheHttpTest extends IntegrationTestCase
 
         $this->expectException(\Throwable::class);
         Http::get('http://monplugin-test.invalid/', [], 2);
+    }
+
+    public function testOnlyAnAbsoluteUrlCanBeChecked(): void
+    {
+        $this->assertNull(Http::withoutPortAndCredentials('/plugins/monplugin/front/config.php'));
+        $this->assertNull(Http::withoutPortAndCredentials('example.test'));
+        if (method_exists(\Toolbox::class, 'isUrlSafe')) {
+            $this->assertFalse(Http::isAllowedByGlpi('/plugins/monplugin/front/config.php'), 'pas d\'hôte');
+        } else {
+            $this->assertTrue(Http::isAllowedByGlpi('/plugins/monplugin/front/config.php'), 'GLPI 12 : politique du client');
+        }
     }
 
     public function testUrlRefusedByGlpiAllowlistIsNeverFetched(): void
