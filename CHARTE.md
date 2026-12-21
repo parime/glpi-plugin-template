@@ -106,6 +106,10 @@ tools/HEADER                   en-tête de licence
 - Toute table est créée et migrée par l'installateur avec `Migration`, et supprimée par la
   désinstallation, avec tout ce que le plugin a écrit dans le cœur (droits, configuration,
   notifications, liens). *auto : désinstallation*
+- À la première installation, le profil Super-Admin et le profil actif de la personne qui installe
+  reçoivent tous les droits du plugin (`src/Install/InitialRights.php`) : le menu est visible dès
+  l'activation, sans passer par Administration > Profils. Les autres profils restent sans droit ;
+  une mise à jour ne modifie jamais un droit déjà réglé. *revue*
 - `vendor/` n'est pas versionné : l'archive de release l'installe (`composer install --no-dev`).
   L'archive ne contient aucun fichier de développement. *auto : archive*
 
