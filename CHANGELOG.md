@@ -19,6 +19,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Sécurité
 
+- Contrôles de sécurité communs v1.15.3 (parime/glpi-plugin-security#74, #76) : l'archive publiée
+  est contrôlée aussi pour les documents et scripts internes (`composer.lock` de dev, `CHARTE.md`,
+  `tools/`, brouillons sous `docs/`), et un secret chiffré par GLPIKey doit être déclaré à GLPI
+  (`Hooks::SECURED_FIELDS`, `Hooks::SECURED_CONFIGS`) ; `security.yml`, le job `sonar` et les
+  scripts communs du job `integration` (commit de l'étiquette v1.15.3) suivent cette version.
 - Contrôles de sécurité communs v1.15.2 (parime/glpi-plugin-security#71) : la règle
   `glpi-outgoing-http-without-url-allowlist` ne signale plus `Toolbox::callCurl()` appelé avec
   `check_url_safeness` à `true`, déjà contrôlé par GLPI ; `security.yml`, le job `sonar` et les
