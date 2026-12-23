@@ -90,11 +90,11 @@ jobs:
         with:
           path: plugin
           persist-credentials: false
-      # Commit de l'étiquette v1.15.3, même version que le job sonar et security.yml.
+      # Commit de l'étiquette v1.15.4, même version que le job sonar et security.yml.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:
           repository: parime/glpi-plugin-security
-          ref: be305330036997611365ada9bfa7507f452a0e97 # v1.15.3
+          ref: a7ed3da0d0be79f51cf178ed19be93771fbdc218 # v1.15.4
           path: security
           persist-credentials: false
       - name: "GLPI ${{ matrix.glpi }} officiel (MariaDB, auto-installation)"
@@ -156,7 +156,7 @@ jobs:
     needs: integration
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
     # Même version que security.yml.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.3
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.15.4
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:
