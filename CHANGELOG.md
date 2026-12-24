@@ -9,6 +9,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Modifié
 
+- **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security
+  v1.15.6). `security.yml` passe `heavy-paths: '@documentation'` et `ci.yml` appelle
+  `changes.yml` : README et autres `.md` de la racine, `.md` et captures de `docs/`, fragments de
+  CHANGELOG, formulaires d'issue et fiche du catalogue ne lancent ni PHPUnit, ni les tests
+  d'intégration dans un vrai GLPI, ni les traductions, ni les contrôles lourds communs. Tout autre
+  fichier, même inconnu, lance tout. `ci.yml` ne tourne plus au push que sur `main` (comme
+  `security.yml`) : une branche de travail est contrôlée par sa PR.
 - **Charte, section 11 : fiche du catalogue** : la description longue de `<clé>.xml` se termine
   par une section « Avec nos autres plugins » qui ne cite que des intégrations réelles, vérifiées
   dans le code des deux plugins, et ne contient plus de phrase « Logiciel libre (GPL),

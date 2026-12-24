@@ -106,11 +106,11 @@ jobs:
         with:
           path: plugin
           persist-credentials: false
-      # Commit de l'étiquette v1.15.5, même version que le job sonar et security.yml.
+      # Commit de l'étiquette v1.15.6, même version que le job sonar et security.yml.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
         with:
           repository: parime/glpi-plugin-security
-          ref: d2481d86b64dc1992084c83c159d80886bde1f03 # v1.15.5
+          ref: 3df2249f7e44bf2b5ad752c00176c5b1210596b9 # v1.15.6
           path: security
           persist-credentials: false
       - name: "GLPI ${{ matrix.glpi }} officiel (MariaDB, auto-installation)"
