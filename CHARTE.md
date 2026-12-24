@@ -297,6 +297,25 @@ de `check-readme-badges.py` (glpi-plugin-security)*
   principale crée l'étiquette (`auto-tag.yml`), qui lance `release.yml` : archive `git archive` +
   `composer install --no-dev`, publication GitHub, PR de mise à jour du catalogue `<clé>.xml` de la
   marketplace avec sa ligne de CHANGELOG. Copier ces workflows depuis le plugin le plus récent.
+- Description longue du catalogue `<clé>.xml`, en français et en anglais : sections en Markdown
+  sans indentation, puis, juste avant la fin, une section **« Avec nos autres plugins »** (« With
+  our other plugins »). Une ligne par plugin de la famille, avec son nom affiché dans son propre
+  XML, qui dit ce que les deux plugins font **réellement** ensemble, vérifié dans le code des deux
+  (`Plugin::isPluginActive()`, classes, tables ou réglages lus de l'autre). Sans intégration, une
+  ligne courte et vraie qui dit à quoi sert l'autre plugin en complément ; jamais de fonction
+  absente promise. Exemple :
+
+  ```markdown
+  **Avec nos autres plugins**
+
+  - GRC Manager : constats repris comme preuves ISO 27001.
+  - Configuration GLPI Auto : connexions déclarées et testées depuis son assistant.
+  - FinOps : les coûts du cloud et de la virtualisation rattachés aux actifs de GLPI.
+  ```
+
+  Pas de phrase « Logiciel libre (GPL), auto-hébergé », ni de nombre de langues, ni « sans
+  abonnement » : la licence est dans `<license>`, les langues dans `<langs>`, et ces phrases
+  n'apprennent rien au lecteur.
 - Chaque lot fini et testé part en version, sans attendre (GRC : `dev` puis `main`, puis `main`
   ramené dans `dev` par un merge commit).
 - `main` et `dev` (quand elle existe) sont protégées contre la suppression et le force push

@@ -7,6 +7,13 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+### Modifié
+
+- **Charte, section 11 : fiche du catalogue** : la description longue de `<clé>.xml` se termine
+  par une section « Avec nos autres plugins » qui ne cite que des intégrations réelles, vérifiées
+  dans le code des deux plugins, et ne contient plus de phrase « Logiciel libre (GPL),
+  auto-hébergé », de nombre de langues ni de « sans abonnement ».
+
 ### Corrigé
 
 - **Droits à la première installation** (#33, relevé sur glpi-telephony-inventory#32) : juste après
