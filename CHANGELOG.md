@@ -26,6 +26,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Sécurité
 
+- Contrôles de sécurité communs v1.15.5 (parime/glpi-plugin-security#80) : le badge Weblate, qui
+  s'affiche cassé, sort du jeu commun de badges du README et donne un avertissement s'il revient.
+  Charte, section 10 : badge retiré de la liste, un lien texte vers le projet Weblate suffit ;
+  `security.yml`, le job `sonar` et les scripts communs du job `integration` (commit de
+  l'étiquette v1.15.5) suivent cette version.
 - Contrôles de sécurité communs v1.15.4 (parime/glpi-plugin-security#78) : `AGENTS.md`, destiné aux
   assistants de code, est un fichier de développement ; il est exclu de l'archive publiée
   (`/AGENTS.md export-ignore` dans `.gitattributes`), et le contrôle de l'archive refuse désormais ces
