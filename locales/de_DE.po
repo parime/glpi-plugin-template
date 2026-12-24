@@ -211,3 +211,89 @@ msgstr "Die Datensicherung ist fehlgeschlagen, daher wurde nichts gelöscht: %s"
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Wiederherstellung schreiben (ohne diese Option: nur Simulation)"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d von %2$d Schritten erledigt"
+
+msgid "Administration > Profiles > (profile) > My plugin"
+msgstr "Administration > Profile > (Profil) > Mein Plugin"
+
+msgid "Assistant finished"
+msgstr "Assistent abgeschlossen"
+
+msgid "Back to the settings"
+msgstr "Zurück zu den Einstellungen"
+
+msgid "Back to the setup assistant"
+msgstr "Zurück zum Einrichtungsassistenten"
+
+msgid "Do not skip"
+msgstr "Nicht überspringen"
+
+msgid "Done"
+msgstr "Erledigt"
+
+msgid "Finish"
+msgstr "Abschließen"
+
+msgid "Give the plugin rights to the profiles"
+msgstr "Den Profilen die Rechte des Plugins geben"
+
+msgid "Guides you through the first settings of the plugin, one step at a time."
+msgstr "Führt Sie Schritt für Schritt durch die ersten Einstellungen des Plugins."
+
+msgid "Label shown on the overview page. Optional: a default text is shown without it."
+msgstr "Auf der Übersichtsseite angezeigte Bezeichnung. Optional: ohne sie wird ein Standardtext angezeigt."
+
+msgid "Name the example"
+msgstr "Das Beispiel benennen"
+
+msgid "No step to show with your profile."
+msgstr "Mit Ihrem Profil ist kein Schritt anzuzeigen."
+
+msgid "Only Super-Admin and the profile that installed the plugin have its rights at first."
+msgstr "Anfangs haben nur Super-Admin und das Profil, das das Plugin installiert hat, seine Rechte."
+
+msgid "Open"
+msgstr "Öffnen"
+
+msgid "Open each step marked \"To do\", set it, then come back here. Skip what does not apply, then finish."
+msgstr "Öffnen Sie jeden mit „Zu erledigen“ markierten Schritt, stellen Sie ihn ein und kehren Sie hierher zurück. Überspringen Sie, was nicht zutrifft, und schließen Sie dann ab."
+
+msgid "Open the setup assistant"
+msgstr "Einrichtungsassistenten öffnen"
+
+msgid "Optional"
+msgstr "Optional"
+
+msgid "Reopen the assistant"
+msgstr "Assistenten erneut öffnen"
+
+msgid "Setup > Plugins > My plugin > General"
+msgstr "Konfiguration > Erweiterungen > Mein Plugin > Allgemein"
+
+msgid "Setup assistant"
+msgstr "Einrichtungsassistent"
+
+msgid "Setup assistant finished."
+msgstr "Einrichtungsassistent abgeschlossen."
+
+#, php-format
+msgid "Setup assistant: %1$d of %2$d steps done."
+msgstr "Einrichtungsassistent: %1$d von %2$d Schritten erledigt."
+
+msgid "Skip"
+msgstr "Überspringen"
+
+msgid "Skipped"
+msgstr "Übersprungen"
+
+msgid "To do"
+msgstr "Zu erledigen"
+
+msgid "Turns on the example feature of the plugin."
+msgstr "Aktiviert die Beispielfunktion des Plugins."
+
+msgid "Unknown action."
+msgstr "Unbekannte Aktion."

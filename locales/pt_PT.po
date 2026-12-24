@@ -211,3 +211,89 @@ msgstr "O backup dos dados falhou, portanto nada foi excluído: %s"
 
 msgid "Write the restore (without it: simulation only)"
 msgstr "Gravar a restauração (sem esta opção: apenas simulação)"
+
+#, php-format
+msgid "%1$d of %2$d steps done"
+msgstr "%1$d de %2$d etapas concluídas"
+
+msgid "Administration > Profiles > (profile) > My plugin"
+msgstr "Administração > Perfis > (perfil) > Meu plugin"
+
+msgid "Assistant finished"
+msgstr "Assistente concluído"
+
+msgid "Back to the settings"
+msgstr "Voltar às configurações"
+
+msgid "Back to the setup assistant"
+msgstr "Voltar ao assistente de configuração"
+
+msgid "Do not skip"
+msgstr "Não pular"
+
+msgid "Done"
+msgstr "Feito"
+
+msgid "Finish"
+msgstr "Concluir"
+
+msgid "Give the plugin rights to the profiles"
+msgstr "Dar os direitos do plugin aos perfis"
+
+msgid "Guides you through the first settings of the plugin, one step at a time."
+msgstr "Guia você pelas primeiras configurações do plugin, uma etapa por vez."
+
+msgid "Label shown on the overview page. Optional: a default text is shown without it."
+msgstr "Rótulo exibido na página de visão geral. Opcional: sem ele, um texto padrão é exibido."
+
+msgid "Name the example"
+msgstr "Nomear o exemplo"
+
+msgid "No step to show with your profile."
+msgstr "Nenhuma etapa a exibir com o seu perfil."
+
+msgid "Only Super-Admin and the profile that installed the plugin have its rights at first."
+msgstr "No início, apenas Super-Admin e o perfil que instalou o plugin têm os direitos dele."
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Open each step marked \"To do\", set it, then come back here. Skip what does not apply, then finish."
+msgstr "Abra cada etapa marcada como “A fazer”, configure-a e volte aqui. Pule o que não se aplica e depois conclua."
+
+msgid "Open the setup assistant"
+msgstr "Abrir o assistente de configuração"
+
+msgid "Optional"
+msgstr "Opcional"
+
+msgid "Reopen the assistant"
+msgstr "Reabrir o assistente"
+
+msgid "Setup > Plugins > My plugin > General"
+msgstr "Configurar > Plug-ins > Meu plugin > Geral"
+
+msgid "Setup assistant"
+msgstr "Assistente de configuração"
+
+msgid "Setup assistant finished."
+msgstr "Assistente de configuração concluído."
+
+#, php-format
+msgid "Setup assistant: %1$d of %2$d steps done."
+msgstr "Assistente de configuração: %1$d de %2$d etapas concluídas."
+
+msgid "Skip"
+msgstr "Pular"
+
+msgid "Skipped"
+msgstr "Pulada"
+
+msgid "To do"
+msgstr "A fazer"
+
+msgid "Turns on the example feature of the plugin."
+msgstr "Ativa a função de exemplo do plugin."
+
+msgid "Unknown action."
+msgstr "Ação desconhecida."

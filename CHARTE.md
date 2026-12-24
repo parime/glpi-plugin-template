@@ -212,7 +212,8 @@ tête du README. Sans jeton, le job passe sans analyse. *auto : CI du plugin*
 - **L'encadré « Version du plugin » est le premier bloc affiché** de la page de configuration, tout
   en haut de son premier onglet : seuls l'encadré « À quoi sert cette page ? » et la barre
   d'onglets le précèdent (détail en section 9 bis).
-- **Liste de démarrage** : chaque étape d'une liste de démarrage (ou de mise en service) a un
+- **Liste de démarrage** (composant commun « Assistant de première configuration », section 9 quater) :
+  chaque étape d'une liste de démarrage (ou de mise en service) a un
   **bouton direct vers son écran** et indique le **chemin complet du menu** pour y revenir
   (par exemple « Configuration > Plugins > Mon plugin > Connexions »), jamais seulement « dans le
   menu du plugin ».
@@ -276,6 +277,19 @@ plugin ne déclare que ce qu'il possède.
 
 Les sauvegardes ne sont jamais supprimées automatiquement (ni à la désinstallation) ; l'exploitant
 retire celles qui ne servent plus. Mode d'emploi : section « Sauvegarde des données » du README.
+
+## 9 quater. Assistant de première configuration (composant commun)
+
+Un administrateur qui vient d'installer un plugin doit voir tout de suite ce qu'il reste à régler,
+et où. Composant commun du modèle (#37), repris tel quel : le plugin ne déclare que ses étapes.
+
+| Règle | Raison | Contrôle |
+|---|---|---|
+| Composant `src/SetupWizard.php`, page `front/setup.php` (rangée dans Configuration > Plugins) et gabarit `templates/setup.html.twig`. Le plugin déclare ses étapes dans `SetupWizard::forPlugin()` : clé, titre, explication, calcul de l'état (**Fait**, **À faire**, **Facultatif**), lien vers l'écran du réglage, **chemin complet du menu**, droit éventuel pour voir l'étape. | Une seule implémentation relue et testée ; la règle « Liste de démarrage » de la section 9 appliquée partout de la même façon. | revue ; auto : PHPUnit du plugin |
+| L'assistant **ne modifie aucun réglage** : il calcule l'état de chaque étape à partir des réglages et ne garde que son propre état (étapes passées, assistant terminé) dans la configuration du cœur, retiré à la désinstallation (`SetupWizard::uninstall()`). | Un réglage ne se fait qu'à son écran, avec ses contrôles ; « Passer » ou « Terminer » ne change rien au plugin. | auto : PHPUnit (intégration) |
+| **Droits** : la page exige le droit de configuration de GLPI (`Session::checkRight('config', UPDATE)`), comme la page de configuration ; une étape qui demande un autre droit (profils...) n'est affichée qu'avec lui. Actions « Passer », « Ne plus passer », « Terminer », « Rouvrir » en **POST avec le jeton CSRF** ; une étape ou une action inconnue est refusée. | Aucun contournement des droits ; aucune action en GET. | auto : `check-entrypoints-auth.sh` ; PHPUnit |
+| Lien d'étape : une adresse de GLPI (`/…`), jamais extérieure ; affichage Twig échappé, sans `\|raw`. | Pas de redirection ni d'injection par une étape mal déclarée. | auto : PHPUnit ; Semgrep `glpi-twig-raw-output` |
+| **Retour** : un lien d'étape vers la configuration porte `wizard=1` (et l'onglet, `tab=`) ; la page de configuration affiche alors « Retour à l'assistant de configuration ». Sans ce paramètre, elle affiche l'avancement et « Ouvrir l'assistant de configuration », juste après l'encadré « Version du plugin ». | L'administrateur va du réglage à l'assistant sans chercher le chemin. | auto : contrôle d'ergonomie (`config-version-premier`) ; revue |
 
 ## 10. Documentation
 

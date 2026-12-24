@@ -19,6 +19,7 @@ use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Monplugin\Config;
 use GlpiPlugin\Monplugin\Menu;
 use GlpiPlugin\Monplugin\PluginVersion;
+use GlpiPlugin\Monplugin\SetupWizard;
 
 // Page de configuration du plugin (Configuration > Plugins > Mon plugin) : le seul endroit où le
 // plugin se règle (charte section 9). Réservée au droit de configuration de GLPI.
@@ -35,11 +36,22 @@ $values = Config::load();
 // Encadré « Version du plugin » (charte section 9 bis) : clé du plugin et dépôt GitHub en paramètres.
 $pluginVersion = (new PluginVersion('monplugin', 'parime/glpi-plugin-template', PLUGIN_MONPLUGIN_VERSION))
     ->status($values['version_check'] === '1');
+// Assistant de première configuration (#37) : avancement affiché dans l'onglet Général, et retour
+// vers l'assistant quand la page est ouverte depuis une de ses étapes (wizard=1).
+$wizard = SetupWizard::forPlugin();
+$tab = in_array($_GET['tab'] ?? null, ['general', 'about'], true) ? $_GET['tab'] : 'general';
 
 Html::header(Menu::getTypeName(), '', 'config', 'plugin');
 TemplateRenderer::getInstance()->display('@monplugin/config.html.twig', [
-    'values'         => $values,
-    'version'        => PLUGIN_MONPLUGIN_VERSION,
-    'plugin_version' => $pluginVersion,
+    'values'          => $values,
+    'version'         => PLUGIN_MONPLUGIN_VERSION,
+    'plugin_version'  => $pluginVersion,
+    'active_tab'      => $tab,
+    'wizard'          => [
+        'progress'    => $wizard->progress(),
+        'finished'    => $wizard->isFinished(),
+        'from_wizard' => isset($_GET['wizard']),
+        'url'         => SetupWizard::rootDoc() . '/plugins/monplugin/front/setup.php',
+    ],
 ]);
 Html::footer();
