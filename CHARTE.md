@@ -283,10 +283,10 @@ Un badge n'y figure que s'il renseigne un visiteur ou un administrateur GLPI qui
 | 9 | Sécurité SonarQube Cloud | Note des vulnérabilités détectées, critère clé pour un outil d'administration. |
 | 10 | Fiabilité SonarQube Cloud | Note des bogues détectés. |
 | 11 | Maintenabilité SonarQube Cloud | Dette technique, indice de pérennité du plugin. |
-| 12 | Traduction Weblate, si le dépôt y est | Langues disponibles et moyen de contribuer. |
 
 Retirés : badges redondants (deux versions, deux licences), décoratifs ou toujours identiques
-(« made with », « PRs welcome »), cassés (release absente). À ajouter quand ils existent :
+(« made with », « PRs welcome »), cassés (release absente, badge Weblate : un lien texte vers le
+projet Weblate, dans la section des traductions, suffit). À ajouter quand ils existent :
 OpenSSF Scorecard, lien vers la fiche du plugin dans le marketplace GLPI. Un dépôt qui n'est pas
 un plugin omet PHP, GLPI et les téléchargements et garde l'ordre des autres. *auto : avertissement
 de `check-readme-badges.py` (glpi-plugin-security)*
