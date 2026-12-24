@@ -17,6 +17,7 @@ visuel, menus, documentation, publication) et avec les contrôles de sécurité 
 | Déclaration, une seule entrée de menu d'usage (Outils), page de configuration | `setup.php`, `src/Menu.php`, `front/menu.php`, `front/config.php`, `src/Config.php` |
 | Droits attribuables depuis les profils ; tous accordés au Super-Admin et à l'installateur à la première installation | `src/Profile.php`, `templates/profile_rights.html.twig`, `src/Install/InitialRights.php` |
 | Installation, désinstallation sans reste | `hook.php` |
+| Sauvegarde des données avant désinstallation et avant migration, restauration et retour arrière en console (#37) | `src/Install/Backup.php`, `BackupFile.php`, `BackupRestore.php`, `src/Console/Backup*Command.php`, `hook.php`, `tests/Unit/Backup*Test.php`, `tests/Integration/BackupTest.php` (charte section 9 ter) |
 | Visuel commun : encadré d'aide, badges, onglets de rubrique, configuration en onglets | `templates/_page_help.html.twig`, `_badge.html.twig`, `_section_nav.html.twig`, `menu.html.twig`, `config.html.twig` |
 | Encadré « Version du plugin » (onglet Général de la configuration) : version installée, dernière release GitHub, badge, cache 12 h, ETag, option pour désactiver | `src/PluginVersion.php`, `src/Compat/Http.php`, `templates/_plugin_version.html.twig`, `tests/Unit/PluginVersionTest.php` (charte section 9 bis) |
 | Classes `bg-X-subtle` / `text-X-emphasis` des couleurs nommées de Tabler (badges, clair et sombre) | `public/css/monplugin.css` (hook `ADD_CSS`), `tests/Unit/SubtleColorClassesTest.php` |
@@ -45,6 +46,33 @@ visuel, menus, documentation, publication) et avec les contrôles de sécurité 
 5. Ajouter les workflows de publication (`auto-tag.yml`, `release.yml`) et le catalogue `<clé>.xml`
    en les copiant depuis le plugin le plus récent (charte section 11), ainsi que les jobs de CI
    complets (charte section 7).
+
+## Sauvegarde des données (composant commun)
+
+Le plugin déclare ce qu'il possède dans `src/Install/Backup.php` (`TABLES`, `CONFIG_CONTEXTS`,
+`RIGHTS`) ; le composant fait le reste (charte section 9 ter) :
+
+- avant la **désinstallation**, export complet sous `files/_plugins/monplugin/backups/` ; si
+  l'export échoue, rien n'est supprimé et le plugin reste installé ;
+- avant chaque **migration** (mise à jour), une copie `pre-update-<version>.jsonl.gz`, jamais
+  écrasée : après une migration en échec, elle garde l'état d'avant la première tentative ;
+- **restauration** en console, toujours simulée d'abord :
+
+```sh
+php bin/console plugins:monplugin:backup:list
+php bin/console plugins:monplugin:backup:create
+php bin/console plugins:monplugin:backup:restore <fichier>            # simulation
+php bin/console plugins:monplugin:backup:restore <fichier> --apply    # restauration
+php bin/console plugins:monplugin:backup:rollback [--apply]           # copie d'avant la dernière migration
+```
+
+Une restauration sauvegarde d'abord l'état qu'elle remplace (`pre-restore-…`). Des données plus
+anciennes que le code installé repassent le plugin « à mettre à jour » : sa mise à jour rejoue la
+migration. Après une désinstallation, réinstaller le plugin avant de restaurer. Les fichiers sont
+signés avec la clé de chiffrement de GLPI (`glpicrypt.key`) : un fichier modifié, tronqué ou venu
+d'une autre instance est refusé. Les secrets chiffrés par cette clé restent chiffrés ; un secret
+non déclaré chiffré (`secured_fields`, `secured_configs`) n'est pas sauvegardé. Les fichiers ne
+sont jamais supprimés automatiquement : les retirer à la main quand ils ne servent plus.
 
 ## Règles de sécurité à garder en tête
 

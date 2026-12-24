@@ -90,7 +90,8 @@ setup.php  hook.php            déclaration et hooks ; installation, mises à jo
 src/                           classes PSR-4, espace de noms GlpiPlugin\<Clé>\ (dossier plat)
 src/Compat/                    différences GLPI 11 / 12 (Http.php...), un seul endroit
 src/PluginVersion.php          composant commun « Version du plugin » (section 9 bis)
-src/Install/                   installateur et migrations versionnées (si le plugin a des tables)
+src/Install/                   installateur, migrations versionnées, sauvegarde des données (section 9 ter)
+src/Console/                   commandes console plugins:<clé>:* (sauvegarde, restauration)
 front/  ajax/                  points d'entrée minces : droit, lecture de la requête, rendu Twig
 templates/                     Twig ; partiels préfixés « _ » (_page_help, _badge, _section_nav)
 public/css/<clé>.css           classes bg-X-subtle / text-X-emphasis des couleurs nommées (section 8)
@@ -254,6 +255,27 @@ quel (seuls la clé du plugin et le dépôt changent) :
 Un plugin qui a déjà son propre encadré (GRC, AssetSign, Configuration GLPI Auto) le remplace par
 ce composant ; un plugin dont la configuration n'est pas un `Config` du cœur passe simplement
 l'état de son réglage à `status()`.
+
+## 9 ter. Sauvegarde des données (composant commun)
+
+Tout plugin qui possède des données (tables, réglages, droits) les sauvegarde avant de les
+modifier ou de les supprimer : une désinstallation par erreur ou une migration ratée ne doit
+jamais coûter les données d'une instance. Composant commun du modèle (#37), repris tel quel : le
+plugin ne déclare que ce qu'il possède.
+
+| Règle | Raison | Contrôle |
+|---|---|---|
+| Composant `src/Install/Backup.php` (avec `BackupFile.php`, `BackupRestore.php`, `BackupException.php`) et commandes `src/Console/Backup*Command.php` ; le plugin déclare ses tables (`TABLES`), ses contextes de configuration (`CONFIG_CONTEXTS`) et ses droits (`RIGHTS`). Le composant refuse une table ou un contexte qui n'appartient pas au plugin. | Une seule implémentation relue et testée, au lieu d'une par plugin. | revue ; auto : PHPUnit du plugin |
+| **Avant la désinstallation**, export complet ; s'il échoue, la désinstallation s'arrête **avant toute suppression** (exception : le cœur ignore la valeur renvoyée par `plugin_<clé>_uninstall()`). | Une désinstallation ne perd jamais de données sans copie. | auto : PHPUnit (intégration) |
+| **Avant chaque migration**, au début de `plugin_<clé>_install()`, copie `pre-update-<version>` si le plugin a des données ; une copie existante n'est **jamais écrasée** (après un échec, elle garde l'état d'avant la première tentative) ; si elle échoue, l'installation renvoie `false` et la migration n'est pas lancée. | Retour arrière possible après une migration ratée, même relancée plusieurs fois. | auto : PHPUnit (intégration) |
+| Fichiers sous `GLPI_PLUGIN_DOC_DIR/<clé>/backups` (`files/_plugins`, **hors de la racine web**), dossier 0700, fichiers 0600, écrits dans un fichier temporaire renommé à la fin. **Aucune page** ne les liste ni ne les sert : lecture, restauration et retour arrière en **console** seulement (`plugins:<clé>:backup:list`, `create`, `restore`, `rollback`). | Une sauvegarde contient toutes les données du plugin : elle ne se télécharge pas depuis le navigateur. | revue |
+| Fichiers **signés** (HMAC-SHA256 avec la clé de chiffrement de GLPI) ; un fichier modifié, tronqué, venu d'une autre instance ou d'un autre plugin est refusé avant toute écriture ; le nom passé en console est un nom de fichier du dossier, jamais un chemin ; la structure rejouée ne peut créer que la table déclarée attendue. | Un fichier déposé dans le dossier ne devient pas une injection SQL ni une lecture de fichier arbitraire. | auto : PHPUnit |
+| **Aucun secret en clair** : les champs et réglages chiffrés par `GLPIKey` (hooks `secured_fields`, `secured_configs`) sont copiés chiffrés ; une colonne ou un réglage au nom de secret (mot de passe, jeton, clé d'API...) non déclaré chiffré n'est pas copié. À la restauration, un réglage chiffré est déchiffré en mémoire puis rechiffré par `Config` du cœur. | Une sauvegarde volée ne livre aucun accès. | auto : PHPUnit (intégration) ; Semgrep `glpi-decrypted-secret-written-to-file` |
+| **Restauration simulée d'abord** (sans `--apply`, rien n'est écrit) ; avec `--apply`, l'état remplacé est sauvegardé (`pre-restore-…`), puis tables, réglages (`Config`) et droits (`ProfileRight`) sont remis. Données plus anciennes que le code : le plugin repasse « à mettre à jour » pour rejouer la migration ; plus récentes : refus. | Rien d'irréversible sans voir ce qui sera remplacé ; pas de données d'une version future sous un code ancien. | auto : PHPUnit (intégration) |
+| Le cœur d'abord : lecture par `$DB->request()`, réglages par `Config`, droits par `ProfileRight`, état par `Plugin`, clé par `GLPIKey`, dossier par `GLPI_PLUGIN_DOC_DIR`. Seul SQL brut : `SHOW CREATE TABLE` et la recréation de la table, dans des fonctions d'installation (`*Table*`). | Pas de doublon du cœur, exigence marketplace « pas de SQL brut ». | auto : `check-marketplace-readiness.php` |
+
+Les sauvegardes ne sont jamais supprimées automatiquement (ni à la désinstallation) ; l'exploitant
+retire celles qui ne servent plus. Mode d'emploi : section « Sauvegarde des données » du README.
 
 ## 10. Documentation
 
