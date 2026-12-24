@@ -20,6 +20,7 @@ use GlpiPlugin\Monplugin\Install\Backup;
 use GlpiPlugin\Monplugin\Install\BackupException;
 use GlpiPlugin\Monplugin\Install\InitialRights;
 use GlpiPlugin\Monplugin\PluginVersion;
+use GlpiPlugin\Monplugin\SetupWizard;
 
 /**
  * Installation et désinstallation. Règles communes (vérifiées par le contrôle de sécurité) :
@@ -80,6 +81,7 @@ function plugin_monplugin_uninstall(): bool
     ProfileRight::deleteProfileRights(['plugin_monplugin']);
     Config::uninstall();
     PluginVersion::uninstall('monplugin');
+    SetupWizard::uninstall();
 
     return true;
 }

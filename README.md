@@ -18,6 +18,7 @@ visuel, menus, documentation, publication) et avec les contrôles de sécurité 
 | Droits attribuables depuis les profils ; tous accordés au Super-Admin et à l'installateur à la première installation | `src/Profile.php`, `templates/profile_rights.html.twig`, `src/Install/InitialRights.php` |
 | Installation, désinstallation sans reste | `hook.php` |
 | Sauvegarde des données avant désinstallation et avant migration, restauration et retour arrière en console (#37) | `src/Install/Backup.php`, `BackupFile.php`, `BackupRestore.php`, `src/Console/Backup*Command.php`, `hook.php`, `tests/Unit/Backup*Test.php`, `tests/Integration/BackupTest.php` (charte section 9 ter) |
+| Assistant de première configuration : étapes déclarées par le plugin, état Fait / À faire / Facultatif, « Passer », « Terminer », retour depuis la configuration (#37) | `src/SetupWizard.php`, `front/setup.php`, `templates/setup.html.twig`, `tests/Unit/SetupWizardTest.php`, `tests/Integration/SetupWizardTest.php` (charte section 9 quater) |
 | Visuel commun : encadré d'aide, badges, onglets de rubrique, configuration en onglets | `templates/_page_help.html.twig`, `_badge.html.twig`, `_section_nav.html.twig`, `menu.html.twig`, `config.html.twig` |
 | Encadré « Version du plugin » (onglet Général de la configuration) : version installée, dernière release GitHub, badge, cache 12 h, ETag, option pour désactiver | `src/PluginVersion.php`, `src/Compat/Http.php`, `templates/_plugin_version.html.twig`, `tests/Unit/PluginVersionTest.php` (charte section 9 bis) |
 | Classes `bg-X-subtle` / `text-X-emphasis` des couleurs nommées de Tabler (badges, clair et sombre) | `public/css/monplugin.css` (hook `ADD_CSS`), `tests/Unit/SubtleColorClassesTest.php` |
@@ -73,6 +74,15 @@ signés avec la clé de chiffrement de GLPI (`glpicrypt.key`) : un fichier modif
 d'une autre instance est refusé. Les secrets chiffrés par cette clé restent chiffrés ; un secret
 non déclaré chiffré (`secured_fields`, `secured_configs`) n'est pas sauvegardé. Les fichiers ne
 sont jamais supprimés automatiquement : les retirer à la main quand ils ne servent plus.
+
+## Assistant de première configuration (composant commun)
+
+Le plugin déclare ses étapes dans `SetupWizard::forPlugin()` (`src/SetupWizard.php`) : titre,
+explication, calcul de l'état (Fait, À faire, Facultatif), lien vers l'écran du réglage et chemin
+complet du menu. Le composant affiche l'assistant (Configuration > Plugins > Mon plugin, bouton
+« Ouvrir l'assistant de configuration » sous l'encadré de version), gère « Passer » et
+« Terminer », et le retour depuis la page de configuration (`wizard=1`). Il ne modifie aucun
+réglage ; seul le droit de configuration de GLPI y donne accès (charte section 9 quater).
 
 ## Règles de sécurité à garder en tête
 

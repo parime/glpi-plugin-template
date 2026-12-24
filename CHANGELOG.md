@@ -19,6 +19,14 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
   page ; secrets chiffrés gardés chiffrés, secrets en clair jamais copiés. Le cœur est réutilisé
   (`Config`, `ProfileRight`, `Plugin`, `GLPIKey`, `$DB->request()`). Charte, section 9 ter ;
   tests unitaires et d'intégration.
+- **Composant commun « Assistant de première configuration »** (#37, pour parime/assetsign-glpi#512,
+  parime/glpi-docker-inventory#180 et parime/glpi-finops#128) : le plugin déclare ses étapes
+  (titre, explication, état Fait / À faire / Facultatif calculé depuis ses réglages, lien vers le
+  réglage, chemin complet du menu, droit éventuel) dans `src/SetupWizard.php`. Page
+  `front/setup.php` (Configuration > Plugins, droit de configuration de GLPI), « Passer » et
+  « Terminer » en POST avec jeton CSRF, retour depuis la page de configuration (`wizard=1`, onglet
+  `tab=`), avancement affiché sous l'encadré de version. L'assistant ne modifie aucun réglage.
+  Charte, section 9 quater ; tests unitaires et d'intégration.
 
 ### Modifié
 
