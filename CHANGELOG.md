@@ -7,6 +7,19 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ## [Unreleased]
 
+### Ajouté
+
+- **Composant commun « Sauvegarde des données »** (#37, pour parime/glpi-iso27001-management#1800,
+  parime/Configuration-glpi-auto#572 et les autres plugins) : le plugin déclare ses tables, ses
+  contextes de configuration et ses droits dans `src/Install/Backup.php`. Export complet sous
+  `files/_plugins/<clé>/backups/` avant la désinstallation (rien n'est supprimé s'il échoue),
+  copie `pre-update-<version>` avant chaque migration (jamais écrasée après un échec), commandes
+  console `plugins:<clé>:backup:list`, `create`, `restore` et `rollback`, simulées sans `--apply`.
+  Fichiers signés par la clé de chiffrement de GLPI, hors de la racine web et servis par aucune
+  page ; secrets chiffrés gardés chiffrés, secrets en clair jamais copiés. Le cœur est réutilisé
+  (`Config`, `ProfileRight`, `Plugin`, `GLPIKey`, `$DB->request()`). Charte, section 9 ter ;
+  tests unitaires et d'intégration.
+
 ### Modifié
 
 - **CI : une PR de documentation seule ne lance plus les jobs lourds** (glpi-plugin-security

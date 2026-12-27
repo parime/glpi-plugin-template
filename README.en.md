@@ -22,6 +22,29 @@ visual rules, menus, documentation, release) and with the common security checks
    deletes `main` (merged branches are deleted automatically) and blocks every release; the weekly
    audit of glpi-plugin-security reports it.
 
+## Data backup (common component)
+
+The plugin declares what it owns in `src/Install/Backup.php` (`TABLES`, `CONFIG_CONTEXTS`,
+`RIGHTS`); the component does the rest (charter section 9 ter): full export under
+`files/_plugins/monplugin/backups/` before **uninstalling** (nothing is deleted if it fails), a
+`pre-update-<version>.jsonl.gz` copy before each **migration** (never overwritten, so a failed
+migration keeps the state before the first attempt), and console commands, always simulated
+first:
+
+```sh
+php bin/console plugins:monplugin:backup:list
+php bin/console plugins:monplugin:backup:create
+php bin/console plugins:monplugin:backup:restore <file> [--apply]
+php bin/console plugins:monplugin:backup:rollback [--apply]   # copy taken before the last migration
+```
+
+A restore first saves the data it replaces (`pre-restore-…`). Data older than the installed code
+marks the plugin as to be updated, so its update replays the migration. After an uninstall,
+install the plugin again before restoring. Files are signed with the GLPI encryption key: a
+modified, truncated or foreign file is refused. Secrets encrypted with that key stay encrypted; a
+secret not declared as encrypted (`secured_fields`, `secured_configs`) is not saved. Files are
+never deleted automatically.
+
 ## Reuse and citation
 
 GPL-3.0-or-later: keep each file header and `NOTICE`, and cite the original project (see
