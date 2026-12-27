@@ -297,3 +297,13 @@ msgstr "Włącza przykładową funkcję wtyczki."
 
 msgid "Unknown action."
 msgstr "Nieznana akcja."
+
+msgid "Data version"
+msgstr "Wersja danych"
+
+msgid "Before update to"
+msgstr "Przed aktualizacją do"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Kopia danych wykonana przed aktualizacją do wersji %s."

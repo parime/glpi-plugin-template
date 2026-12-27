@@ -17,7 +17,7 @@ visuel, menus, documentation, publication) et avec les contrôles de sécurité 
 | Déclaration, une seule entrée de menu d'usage (Outils), page de configuration | `setup.php`, `src/Menu.php`, `front/menu.php`, `front/config.php`, `src/Config.php` |
 | Droits attribuables depuis les profils ; tous accordés au Super-Admin et à l'installateur à la première installation | `src/Profile.php`, `templates/profile_rights.html.twig`, `src/Install/InitialRights.php` |
 | Installation, désinstallation sans reste | `hook.php` |
-| Sauvegarde des données avant désinstallation et avant migration, restauration et retour arrière en console (#37) | `src/Install/Backup.php`, `BackupFile.php`, `BackupRestore.php`, `src/Console/Backup*Command.php`, `hook.php`, `tests/Unit/Backup*Test.php`, `tests/Integration/BackupTest.php` (charte section 9 ter) |
+| Sauvegarde des données avant désinstallation et avant migration, restauration et retour arrière en console (#37) | `src/Install/Backup.php`, `BackupFile.php`, `BackupRestore.php`, `CronTasks.php`, `src/Console/Backup*Command.php`, `hook.php`, `tests/Unit/Backup*Test.php`, `tests/Integration/BackupTest.php` (charte section 9 ter) |
 | Assistant de première configuration : étapes déclarées par le plugin, état Fait / À faire / Facultatif, « Passer », « Terminer », retour depuis la configuration (#37) | `src/SetupWizard.php`, `front/setup.php`, `templates/setup.html.twig`, `tests/Unit/SetupWizardTest.php`, `tests/Integration/SetupWizardTest.php` (charte section 9 quater) |
 | Visuel commun : encadré d'aide, badges, onglets de rubrique, configuration en onglets | `templates/_page_help.html.twig`, `_badge.html.twig`, `_section_nav.html.twig`, `menu.html.twig`, `config.html.twig` |
 | Encadré « Version du plugin » (onglet Général de la configuration) : version installée, dernière release GitHub, badge, cache 12 h, ETag, option pour désactiver | `src/PluginVersion.php`, `src/Compat/Http.php`, `templates/_plugin_version.html.twig`, `tests/Unit/PluginVersionTest.php` (charte section 9 bis) |
@@ -51,12 +51,20 @@ visuel, menus, documentation, publication) et avec les contrôles de sécurité 
 ## Sauvegarde des données (composant commun)
 
 Le plugin déclare ce qu'il possède dans `src/Install/Backup.php` (`TABLES`, `CONFIG_CONTEXTS`,
-`RIGHTS`) ; le composant fait le reste (charte section 9 ter) :
+`RIGHTS`, et `NOT_SECRET_COLUMNS` pour une colonne dont le nom évoque un secret sans en contenir)
+et ses tâches automatiques dans `src/Install/CronTasks.php` ; le composant fait le reste (charte
+section 9 ter) :
 
 - avant la **désinstallation**, export complet sous `files/_plugins/monplugin/backups/` ; si
-  l'export échoue, rien n'est supprimé et le plugin reste installé ;
-- avant chaque **migration** (mise à jour), une copie `pre-update-<version>.jsonl.gz`, jamais
-  écrasée : après une migration en échec, elle garde l'état d'avant la première tentative ;
+  l'export échoue, rien n'est supprimé et le plugin reste installé, ses tâches automatiques
+  réenregistrées (le cœur les retire avant d'appeler le plugin) ;
+- avant chaque **migration** (mise à jour), une copie `pre-update-<version cible>.jsonl.gz`,
+  jamais écrasée : après une migration en échec, elle garde l'état d'avant la première tentative.
+  Elle porte la **version des données** (celle installée avant la mise à jour) et, à part, la
+  version cible : la liste affiche par exemple « Version des données 0.22.2 », « Avant la mise à
+  jour vers 0.23.0 ». Le cœur inscrivant la nouvelle version dans `glpi_plugins` avant la
+  migration, le composant garde lui-même la version des données (réglage `data_version` du
+  contexte `plugin:monplugin:backup`, écrit à la fin de l'installation et après une restauration) ;
 - **restauration** en console, toujours simulée d'abord :
 
 ```sh
@@ -72,7 +80,8 @@ anciennes que le code installé repassent le plugin « à mettre à jour » : sa
 migration. Après une désinstallation, réinstaller le plugin avant de restaurer. Les fichiers sont
 signés avec la clé de chiffrement de GLPI (`glpicrypt.key`) : un fichier modifié, tronqué ou venu
 d'une autre instance est refusé. Les secrets chiffrés par cette clé restent chiffrés ; un secret
-non déclaré chiffré (`secured_fields`, `secured_configs`) n'est pas sauvegardé. Les fichiers ne
+non déclaré chiffré (`secured_fields`, `secured_configs`) n'est pas sauvegardé, sauf une colonne
+déclarée dans `NOT_SECRET_COLUMNS` (nom d'un secret, nombre de jetons...). Les fichiers ne
 sont jamais supprimés automatiquement : les retirer à la main quand ils ne servent plus.
 
 ## Assistant de première configuration (composant commun)

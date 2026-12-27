@@ -25,11 +25,16 @@ visual rules, menus, documentation, release) and with the common security checks
 ## Data backup (common component)
 
 The plugin declares what it owns in `src/Install/Backup.php` (`TABLES`, `CONFIG_CONTEXTS`,
-`RIGHTS`); the component does the rest (charter section 9 ter): full export under
-`files/_plugins/monplugin/backups/` before **uninstalling** (nothing is deleted if it fails), a
-`pre-update-<version>.jsonl.gz` copy before each **migration** (never overwritten, so a failed
-migration keeps the state before the first attempt), and console commands, always simulated
-first:
+`RIGHTS`, and `NOT_SECRET_COLUMNS` for a column named like a secret that holds none) and its
+automatic actions in `src/Install/CronTasks.php`; the component does the rest (charter section
+9 ter): full export under `files/_plugins/monplugin/backups/` before **uninstalling** (nothing is
+deleted if it fails, and the automatic actions removed by GLPI before calling the plugin are
+registered again), a `pre-update-<target version>.jsonl.gz` copy before each **migration** (never
+overwritten, so a failed migration keeps the state before the first attempt) that records the
+**data version** (installed before the update, kept by the component in the `data_version`
+setting of the `plugin:monplugin:backup` context, as GLPI writes the new version in
+`glpi_plugins` before the migration) and the target version apart, and console commands, always
+simulated first:
 
 ```sh
 php bin/console plugins:monplugin:backup:list
@@ -42,7 +47,8 @@ A restore first saves the data it replaces (`pre-restore-…`). Data older than 
 marks the plugin as to be updated, so its update replays the migration. After an uninstall,
 install the plugin again before restoring. Files are signed with the GLPI encryption key: a
 modified, truncated or foreign file is refused. Secrets encrypted with that key stay encrypted; a
-secret not declared as encrypted (`secured_fields`, `secured_configs`) is not saved. Files are
+secret not declared as encrypted (`secured_fields`, `secured_configs`) is not saved, except a
+column declared in `NOT_SECRET_COLUMNS`. Files are
 never deleted automatically.
 
 ## First configuration assistant (common component)
