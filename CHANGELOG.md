@@ -9,6 +9,24 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Ajouté
 
+- **Sauvegarde : version des données, tâches automatiques, colonnes sans secret** (#46, repris de
+  parime/glpi-docker-inventory#193 et parime/glpi-iso27001-management#1820) :
+  - la copie `pre-update-<version cible>` porte la version des données qu'elle contient (celle
+    d'avant la mise à jour) et, à part, la version cible ; `backup:list` et la simulation les
+    affichent toutes deux (avant : « 0.23.0 » pour des données en 0.22.2). Le cœur inscrivant la
+    nouvelle version dans `glpi_plugins` avant la migration, le composant garde la version des
+    données (réglage `data_version` du contexte `plugin:<clé>:backup`) ; l'état après
+    restauration suit la version des données, les anciens fichiers gardent la règle « à mettre à
+    jour » ;
+  - `src/Install/CronTasks.php` : tâches automatiques déclarées une fois, enregistrées à
+    l'installation et réenregistrées après une désinstallation refusée (le cœur les retire avant
+    d'appeler le plugin) ;
+  - `Backup::NOT_SECRET_COLUMNS` : colonnes dont le nom évoque un secret sans en contenir, copiées
+    malgré la règle des noms de secrets ;
+  - `BackupFile.php` : les deux suppressions du fichier temporaire (créé par la classe, nom
+    aléatoire) portent `// nosemgrep` avec leur justification, la règle Semgrep `unlink-use` les
+    signalant dès que le fichier est modifié (vu sur parime/Configuration-glpi-auto#597).
+
 - **Composant commun « Sauvegarde des données »** (#37, pour parime/glpi-iso27001-management#1800,
   parime/Configuration-glpi-auto#572 et les autres plugins) : le plugin déclare ses tables, ses
   contextes de configuration et ses droits dans `src/Install/Backup.php`. Export complet sous

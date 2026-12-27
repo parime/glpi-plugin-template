@@ -296,3 +296,13 @@ msgstr ""
 
 msgid "Unknown action."
 msgstr ""
+
+msgid "Data version"
+msgstr ""
+
+msgid "Before update to"
+msgstr ""
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr ""
