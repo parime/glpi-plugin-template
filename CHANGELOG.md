@@ -62,6 +62,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Corrigé
 
+- Hook `csrf_compliant` retiré de `setup.php` : GLPI l'ignore depuis la version 11.0. Le
+  contrôle CSRF est central (jeton `_glpi_csrf_token` sous GLPI 11, en-têtes `Origin` et
+  `Sec-Fetch-Site` sous GLPI 12, qui n'a plus de jeton). Commentaire de `front/config.php` et
+  ligne de la charte (section sécurité) corrigés en conséquence.
 - **Droits à la première installation** (#33, relevé sur glpi-telephony-inventory#32) : juste après
   l'activation, aucun profil n'avait le droit du plugin, pas même Super-Admin ; le menu restait
   invisible et les pages répondaient 403. `src/Install/InitialRights.php` crée le droit à 0 pour
