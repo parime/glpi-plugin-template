@@ -45,6 +45,15 @@ modified, truncated or foreign file is refused. Secrets encrypted with that key 
 secret not declared as encrypted (`secured_fields`, `secured_configs`) is not saved. Files are
 never deleted automatically.
 
+## First configuration assistant (common component)
+
+The plugin declares its steps in `SetupWizard::forPlugin()` (`src/SetupWizard.php`): title,
+explanation, computed state (done, to do, optional), link to the setting and full menu path. The
+component shows the assistant (Setup > Plugins > My plugin, "Open the setup assistant" button under
+the version box), handles "Skip" and "Finish", and the way back from the configuration page
+(`wizard=1`). It never changes a setting; only the GLPI configuration right opens it (charter
+section 9 quater).
+
 ## Reuse and citation
 
 GPL-3.0-or-later: keep each file header and `NOTICE`, and cite the original project (see
