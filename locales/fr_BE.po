@@ -297,3 +297,13 @@ msgstr "Active la fonction d'exemple du plugin."
 
 msgid "Unknown action."
 msgstr "Action inconnue."
+
+msgid "Data version"
+msgstr "Version des données"
+
+msgid "Before update to"
+msgstr "Avant la mise à jour vers"
+
+#, php-format
+msgid "Copy of the data taken before the update to version %s."
+msgstr "Copie des données prise avant la mise à jour vers la version %s."
