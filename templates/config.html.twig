@@ -30,22 +30,41 @@
          <div class="card-header">
             <ul class="nav nav-tabs card-header-tabs" role="tablist">
                <li class="nav-item" role="presentation">
-                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#monplugin-config-general" type="button" role="tab">
+                  <button class="nav-link{{ active_tab == 'general' ? ' active' }}" data-bs-toggle="tab" data-bs-target="#monplugin-config-general" type="button" role="tab">
                      <i class="ti ti-settings me-1"></i>{{ __('General', 'monplugin') }}
                   </button>
                </li>
                <li class="nav-item" role="presentation">
-                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#monplugin-config-about" type="button" role="tab">
+                  <button class="nav-link{{ active_tab == 'about' ? ' active' }}" data-bs-toggle="tab" data-bs-target="#monplugin-config-about" type="button" role="tab">
                      <i class="ti ti-info-circle me-1"></i>{{ __('About', 'monplugin') }}
                   </button>
                </li>
             </ul>
          </div>
          <div class="card-body tab-content">
-            <div class="tab-pane fade show active" id="monplugin-config-general" role="tabpanel">
+            <div class="tab-pane fade{{ active_tab == 'general' ? ' show active' }}" id="monplugin-config-general" role="tabpanel">
                {# Premier bloc de la page, en tête du premier onglet (charte, section 9 bis) : rien avant lui
                   hormis l'aide de page et la barre d'onglets. #}
                {% include '@monplugin/_plugin_version.html.twig' with {plugin_version: plugin_version} %}
+               {# Assistant de première configuration (#37) : juste après l'encadré de version, toujours
+                  accessible ; retour vers l'assistant quand la page a été ouverte depuis une de ses étapes. #}
+               <div class="d-flex align-items-center flex-wrap gap-2 border rounded p-2 mb-3">
+                  <i class="ti ti-list-check text-primary"></i>
+                  <span>
+                     {% if wizard.finished %}
+                        {{ __('Setup assistant finished.', 'monplugin') }}
+                     {% else %}
+                        {{ __('Setup assistant: %1$d of %2$d steps done.', 'monplugin')|format(wizard.progress.done, wizard.progress.total) }}
+                     {% endif %}
+                  </span>
+                  <a href="{{ wizard.url }}" class="btn btn-sm btn-outline-primary ms-auto">
+                     {% if wizard.from_wizard %}
+                        <i class="ti ti-arrow-left me-1"></i>{{ __('Back to the setup assistant', 'monplugin') }}
+                     {% else %}
+                        <i class="ti ti-arrow-right me-1"></i>{{ __('Open the setup assistant', 'monplugin') }}
+                     {% endif %}
+                  </a>
+               </div>
                {{ fields.sliderField('example_enabled', values.example_enabled, __('Enable the example', 'monplugin')) }}
                {{ fields.textField('example_label', values.example_label, __('Example label', 'monplugin'), {
                   'add_field_html': '<div class="form-hint">' ~ __('Shown on the overview page.', 'monplugin')|e ~ '</div>',
@@ -54,7 +73,7 @@
                   'add_field_html': '<div class="form-hint">' ~ __('Reads the latest release published on GitHub at most every 12 hours, without sending any information about this GLPI. Turn it off on a server without Internet access.', 'monplugin')|e ~ '</div>',
                }) }}
             </div>
-            <div class="tab-pane fade" id="monplugin-config-about" role="tabpanel">
+            <div class="tab-pane fade{{ active_tab == 'about' ? ' show active' }}" id="monplugin-config-about" role="tabpanel">
                <p><strong>{{ __('Version', 'monplugin') }}</strong> {{ version }}</p>
                <p><strong>{{ __('License', 'monplugin') }}</strong> GPL-3.0-or-later</p>
             </div>
