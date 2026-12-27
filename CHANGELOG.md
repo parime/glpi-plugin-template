@@ -22,7 +22,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
     l'installation et réenregistrées après une désinstallation refusée (le cœur les retire avant
     d'appeler le plugin) ;
   - `Backup::NOT_SECRET_COLUMNS` : colonnes dont le nom évoque un secret sans en contenir, copiées
-    malgré la règle des noms de secrets.
+    malgré la règle des noms de secrets ;
+  - `BackupFile.php` : les deux suppressions du fichier temporaire (créé par la classe, nom
+    aléatoire) portent `// nosemgrep` avec leur justification, la règle Semgrep `unlink-use` les
+    signalant dès que le fichier est modifié (vu sur parime/Configuration-glpi-auto#597).
 
 - **Composant commun « Sauvegarde des données »** (#37, pour parime/glpi-iso27001-management#1800,
   parime/Configuration-glpi-auto#572 et les autres plugins) : le plugin déclare ses tables, ses
