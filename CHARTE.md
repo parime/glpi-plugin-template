@@ -57,7 +57,7 @@ les projets libres), dès que le compte du projet est créé. Règles, applicabl
 | Règle | Raison | Contrôle |
 |---|---|---|
 | **Source unique : le `.pot`**, régénéré en CI depuis le code (`vendor/bin/extract-locales`) et versionné ; le job « Traductions complètes » échoue si le `.pot` versionné n'est pas à jour. Weblate lit le `.pot` et les `.po` du dépôt, jamais une copie. | Les traducteurs travaillent sur les chaînes réellement affichées, sans dérive. | CI du plugin |
-| **Weblate propose, la CI dispose** : Weblate pousse sur une branche et ouvre une **PR** (jamais d'écriture directe sur la branche principale) ; la PR passe la CI comme toute autre, avec sa ligne de CHANGELOG. | Une traduction est une contribution comme une autre : relue et contrôlée. | protection de branche |
+| **Weblate propose, la CI dispose** : Weblate pousse sur une branche et ouvre une **PR** (jamais d'écriture directe sur la branche principale) ; la PR passe la CI comme toute autre, avec son fragment de CHANGELOG. | Une traduction est une contribution comme une autre : relue et contrôlée. | protection de branche |
 | Le **contrôle de complétude** reste (chaque langue de base traduit chaque chaîne), ainsi que le contrôle « traductions sans contenu actif » et `sync-locale-variants.sh` : Weblate ne gère que les langues de base, les variantes restent des copies générées. | Une contribution partielle ou piégée ne passe pas. | CI du plugin ; auto : traductions |
 | Les traductions générées par IA sont la **base de départ** : publiées complètes, puis corrigées par les contributeurs dans Weblate (une chaîne corrigée y est marquée relue). | Toutes les langues utilisables dès la première version, qualité améliorée par ceux qui la parlent. | revue |
 | Chaque chaîne nouvelle arrive traduite dans la PR qui l'ajoute ; Weblate sert à corriger et à ajouter des langues, pas à combler un manque. | Pas de version publiée avec des trous. | CI du plugin |
@@ -145,7 +145,7 @@ tools/HEADER                   en-tête de licence
 Jobs attendus dans la CI de chaque plugin (en plus de `security.yml`) : CI officielle GLPI
 (matrice), installation réelle GLPI 12, php-compat, **PHPStan niveau 6** (configurations GLPI 11 et
 12), style (**PHP-CS-Fixer** avec `@PSR12`, lignes de 120 caractères au plus), **PHPUnit** unitaire
-et intégration, traductions complètes, et CHANGELOG modifié dans chaque PR. Les points d'entrée, la
+et intégration, traductions complètes, et une entrée de CHANGELOG (fragment `changes/unreleased/`) dans chaque PR. Les points d'entrée, la
 matrice d'accès et les exigences marketplace (SQL brut, Twig) sont vérifiés par `security.yml`. PHPCS reste admis là où il est déjà en place. Un niveau PHPStan ne baisse
 jamais : un faux positif s'ignore ligne par ligne avec sa raison. **Analyse SonarQube Cloud** : job `sonar` de `ci.yml` qui
 appelle le workflow commun de glpi-plugin-security (épinglé par SHA ou étiquette) après les tests
@@ -296,7 +296,7 @@ et où. Composant commun du modèle (#37), repris tel quel : le plugin ne décla
 | Fichier | Contenu | Contrôle |
 |---|---|---|
 | `README.md` (français) et `README.en.md` (anglais) | Présentation, Principes, Compatibilité, Installation, Utilisation, Documentation, Réutilisation et citation, Licence ; lien vers cette charte | auto : charte (fichiers, réutilisation, lien) |
-| `CHANGELOG.md` | [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), section `## [Unreleased]`, une ligne par PR ; SemVer | auto : charte ; CI du plugin |
+| `CHANGELOG.md` | [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), section `## [Unreleased]` ; SemVer. Une entrée par PR, **en fragment** `changes/unreleased/<issue>-<sujet>.md` (jamais `CHANGELOG.md` directement : deux PR ouvertes se conflictaient), rangée sous la version à la publication par `tools/build_changelog.py`, script commun copié du modèle | auto : charte ; contrôle commun `changelog` ; CI du plugin |
 | `AGENTS.md` | Attribution, règles de contribution, lien vers cette charte | auto : charte |
 | `SECURITY.md`, `NOTICE`, `CITATION.cff` | Signalement privé ; titulaire ; citation | auto : charte |
 | `ROADMAP.md`, `ARCHITECTURE.md`, guide utilisateur (`USER_GUIDE.md` ou `docs/`) | Conseillés dès que le plugin dépasse quelques écrans | revue |
@@ -363,7 +363,8 @@ de `check-readme-badges.py` (glpi-plugin-security)*
 
 - Commits et titres de PR : préfixe Conventional Commits (`feat`, `fix`, `docs`, `chore`, `ci`,
   `style`, `test`, `refactor`) puis description **en français** ; corps qui dit pourquoi.
-- PR en français, liée à son issue, avec sa ligne de CHANGELOG et des captures pour l'interface.
+- PR en français, liée à son issue, avec son fragment de CHANGELOG (`changes/unreleased/`) et des
+  captures pour l'interface.
 - Issues en français : besoin ou constat, proposition, liste de cases à cocher.
 
 ## 13. Données et typographie

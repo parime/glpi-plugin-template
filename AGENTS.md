@@ -26,4 +26,6 @@ It is the single reference for every parime GLPI plugin.
   installer, with uninstall.
 - User interface strings in English (msgid), translated in the 18 languages of `locales/`.
 - Fictitious data only in tests, screenshots and documentation. No em dash (U+2014).
-- Each pull request updates `CHANGELOG.md` (section `[Unreleased]`); commits and PRs in French.
+- Each pull request adds a CHANGELOG fragment, `changes/unreleased/<issue>-<topic>.md`, never
+  `CHANGELOG.md` itself (see `changes/unreleased/README.md`; check with
+  `python3 tools/build_changelog.py --check`); commits and PRs in French.
