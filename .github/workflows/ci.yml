@@ -19,7 +19,7 @@ jobs:
   # lourds ne tournent pas ; un job à matrice exigé sous son nom développé passe en vert sans rien
   # lancer. Push, nuit, lancement manuel, publication, tout autre fichier : tout tourne.
   changes:
-    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.16.1
+    uses: parime/glpi-plugin-security/.github/workflows/changes.yml@v1.17.0
 
   lint:
     name: "Syntaxe PHP ${{ matrix.php }}"
@@ -34,6 +34,19 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
       - run: find . -path ./vendor -prune -o -name "*.php" -print0 | xargs -0 -n1 php -l
+
+  # Entrées de CHANGELOG en fragments (changes/unreleased/<issue>-<sujet>.md) : tests du script
+  # commun d'assemblage et format des fragments. L'exigence d'une entrée par PR est le job
+  # « changelog » des contrôles communs (security.yml).
+  changelog:
+    name: "CHANGELOG en fragments"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7 (SHA pinned)
+      - name: "Tests du script d'assemblage (tools/build_changelog.py)"
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+      - name: "Fragments valides (changes/unreleased/)"
+        run: python3 tools/build_changelog.py --check
 
   phpunit:
     name: "PHPUnit (unitaires)"
@@ -192,7 +205,7 @@ jobs:
     needs: integration
     if: ${{ !cancelled() && (github.event_name == 'pull_request' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev') }}
     # Même version que security.yml.
-    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.16.1
+    uses: parime/glpi-plugin-security/.github/workflows/sonar.yml@v1.17.0
     secrets:
       SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     with:

@@ -9,10 +9,6 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Ajouté
 
-- **PHPStan niveau 6** contre GLPI 11 et 12 : `phpstan.neon`, `tools/phpstan.sh` et job `phpstan` de la CI (parime/glpi-plugin-security#88).
-
-### Ajouté
-
 - **Sauvegarde : version des données, tâches automatiques, colonnes sans secret** (#46, repris de
   parime/glpi-docker-inventory#193 et parime/glpi-iso27001-management#1820) :
   - la copie `pre-update-<version cible>` porte la version des données qu'elle contient (celle
@@ -80,6 +76,12 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Sécurité
 
+- **Contrôles de sécurité communs v1.17.0** (depuis v1.16.1, parime/glpi-plugin-security#62) :
+  cliquet de couverture des tests (la couverture globale, tests unitaires et d'intégration, ne peut
+  plus passer de plus de 0,5 point sous le seuil `.github/coverage-baseline.txt`, qui ne fait que
+  monter), OpenSSF Scorecard (`.github/workflows/scorecard.yml`), badge OpenSSF Scorecard dans
+  les README. Charte, sections 7, 10 et 11 : cliquet de couverture, OpenSSF Scorecard, badge
+  PHPStan et rapport qualité joint à chaque version publiée (`quality-report.yml`).
 - **Contrôles de sécurité communs v1.16.1** (depuis v1.15.6) : règle Semgrep bloquante contre un
   secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai CSRF de la
   matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
