@@ -159,6 +159,20 @@ qui a besoin de GLPI compte comme non couvert. `sonar-project.properties` à la 
 SonarQube Cloud, et badges (barrière qualité, couverture, fiabilité, sécurité, maintenabilité) en
 tête du README. Sans jeton, le job passe sans analyse. *auto : CI du plugin*
 
+**Indicateurs de qualité** (parime/glpi-plugin-security#62) :
+
+- **Cliquet de couverture** : `.github/coverage-baseline.txt` contient la couverture globale des
+  lignes (tests unitaires et d'intégration fusionnés), en %. Le job `sonar` échoue si une PR la fait
+  passer plus de 0,5 point sous ce seuil. Le seuil ne fait que monter : on le relève à la valeur
+  proposée par l'avis « Cliquet de couverture » dès que la couverture le dépasse d'un point, et une
+  PR ne peut pas l'abaisser. Valeur initiale : celle que donne le premier passage du job.
+- **OpenSSF Scorecard** : `.github/workflows/scorecard.yml`, copie telle quelle de celui de
+  glpi-plugin-security (le score et le badge exigent que le workflow soit dans le dépôt noté).
+- **Rapport qualité des versions** : `release.yml` appelle le workflow commun `quality-report.yml`
+  après la création de la release (voir section 11).
+
+*auto : avertissements de `check-quality-setup.py` et audit hebdomadaire (glpi-plugin-security)*
+
 ## 8. Interface et visuel
 
 - Composants de GLPI (Tabler/Bootstrap) ; icônes **Tabler** (`ti ti-*`) uniquement, pas de Font
@@ -314,16 +328,18 @@ Un badge n'y figure que s'il renseigne un visiteur ou un administrateur GLPI qui
 | 4 | CI (statut du workflow principal sur la branche par défaut) | Montre que les tests passent aujourd'hui, pas seulement à la dernière version. |
 | 5 | Version (dernière release GitHub) | Activité du projet et numéro à installer ; omis tant qu'il n'y a aucune release. |
 | 6 | Téléchargements (total des releases), plugins publiés | Indice d'usage réel ; omis sans archive publiée. |
-| 7 | Barrière qualité SonarQube Cloud | Verdict global sur le nouveau code, mis à jour à chaque analyse. |
-| 8 | Couverture SonarQube Cloud | Part du code exercée par les tests (pcov). |
-| 9 | Sécurité SonarQube Cloud | Note des vulnérabilités détectées, critère clé pour un outil d'administration. |
-| 10 | Fiabilité SonarQube Cloud | Note des bogues détectés. |
-| 11 | Maintenabilité SonarQube Cloud | Dette technique, indice de pérennité du plugin. |
+| 7 | Niveau PHPStan (`PHPStan-niveau%206` ; `level` dans `README.en.md`), dès qu'une configuration `phpstan.neon(.dist)` existe | Rigueur de l'analyse statique ; doit afficher le niveau de la configuration. |
+| 8 | Barrière qualité SonarQube Cloud | Verdict global sur le nouveau code, mis à jour à chaque analyse. |
+| 9 | Couverture SonarQube Cloud | Part du code exercée par les tests (pcov). |
+| 10 | Sécurité SonarQube Cloud | Note des vulnérabilités détectées, critère clé pour un outil d'administration. |
+| 11 | Fiabilité SonarQube Cloud | Note des bogues détectés. |
+| 12 | Maintenabilité SonarQube Cloud | Dette technique, indice de pérennité du plugin. |
+| 13 | OpenSSF Scorecard | Score des bonnes pratiques de sécurité du dépôt (branches protégées, actions épinglées, revue). |
 
 Retirés : badges redondants (deux versions, deux licences), décoratifs ou toujours identiques
 (« made with », « PRs welcome »), cassés (release absente, badge Weblate : un lien texte vers le
-projet Weblate, dans la section des traductions, suffit). À ajouter quand ils existent :
-OpenSSF Scorecard, lien vers la fiche du plugin dans le marketplace GLPI. Un dépôt qui n'est pas
+projet Weblate, dans la section des traductions, suffit). À ajouter quand elle existe : lien
+vers la fiche du plugin dans le marketplace GLPI. Un dépôt qui n'est pas
 un plugin omet PHP, GLPI et les téléchargements et garde l'ordre des autres. *auto : avertissement
 de `check-readme-badges.py` (glpi-plugin-security)*
 
@@ -333,6 +349,11 @@ de `check-readme-badges.py` (glpi-plugin-security)*
   principale crée l'étiquette (`auto-tag.yml`), qui lance `release.yml` : archive `git archive` +
   `composer install --no-dev`, publication GitHub, PR de mise à jour du catalogue `<clé>.xml` de la
   marketplace avec sa ligne de CHANGELOG. Copier ces workflows depuis le plugin le plus récent.
+- **Rapport qualité** joint à chaque release : job `quality-report` de `release.yml` (`needs:` le
+  job qui crée la release ; permissions `contents: write`, `actions: read`, `checks: read`) qui
+  appelle `parime/glpi-plugin-security/.github/workflows/quality-report.yml` : couverture, notes
+  SonarQube Cloud, niveau PHPStan, nombre de tests, score OpenSSF Scorecard et état des contrôles
+  du commit publié, en pièce jointe et à la fin des notes de version.
 - Description longue du catalogue `<clé>.xml`, en français et en anglais : sections en Markdown
   sans indentation, puis, juste avant la fin, une section **« Avec nos autres plugins »** (« With
   our other plugins »). Une ligne par plugin de la famille, avec son nom affiché dans son propre
