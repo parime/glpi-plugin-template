@@ -9,6 +9,10 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Ajouté
 
+- **PHPStan niveau 6** contre GLPI 11 et 12 : `phpstan.neon`, `tools/phpstan.sh` et job `phpstan` de la CI (parime/glpi-plugin-security#88).
+
+### Ajouté
+
 - **Sauvegarde : version des données, tâches automatiques, colonnes sans secret** (#46, repris de
   parime/glpi-docker-inventory#193 et parime/glpi-iso27001-management#1820) :
   - la copie `pre-update-<version cible>` porte la version des données qu'elle contient (celle
