@@ -76,6 +76,11 @@ Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), et ce p
 
 ### Sécurité
 
+- **Contrôles de sécurité communs v1.16.1** (depuis v1.15.6) : règle Semgrep bloquante contre un
+  secret déchiffré par `GLPIKey::decrypt()` écrit dans un fichier ou un journal, essai CSRF de la
+  matrice d'accès commune valable sous GLPI 12 (en-têtes `Origin` et `Sec-Fetch-Site`
+  d'un autre site), téléchargement d'axe-core fiable pour le parcours des pages (registre npm,
+  jsDelivr puis unpkg, empreinte vérifiée).
 - Contrôles de sécurité communs v1.15.5 (parime/glpi-plugin-security#80) : le badge Weblate, qui
   s'affiche cassé, sort du jeu commun de badges du README et donne un avertissement s'il revient.
   Charte, section 10 : badge retiré de la liste, un lien texte vers le projet Weblate suffit ;
