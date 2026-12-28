@@ -31,6 +31,7 @@ define('PLUGIN_MONPLUGIN_VERSION', '0.1.0');
 define('PLUGIN_MONPLUGIN_MIN_GLPI', '11.0.0');
 define('PLUGIN_MONPLUGIN_MAX_GLPI', '12.99.99');
 
+/** @return array<string, mixed> */
 function plugin_version_monplugin(): array
 {
     return [
@@ -51,6 +52,7 @@ function plugin_monplugin_check_prerequisites(): bool
     return true;
 }
 
+/** @param bool $verbose */
 function plugin_monplugin_check_config($verbose = false): bool
 {
     return true;

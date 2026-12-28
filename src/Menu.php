@@ -45,7 +45,7 @@ class Menu extends CommonGLPI
         return __('My plugin', 'monplugin');
     }
 
-    public static function getIcon()
+    public static function getIcon(): string
     {
         return 'ti ti-puzzle';
     }

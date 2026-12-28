@@ -34,6 +34,10 @@ require_once __DIR__ . '/../../src/Install/Backup.php';
  */
 final class BackupRulesTest extends TestCase
 {
+    /**
+     * @param list<string> $tables
+     * @param list<string> $contexts
+     */
     private static function backup(array $tables = [], array $contexts = ['plugin:monplugin']): Backup
     {
         return new Backup('monplugin', '1.2.0', $tables, $contexts, ['plugin_monplugin'], '/backups', 'key');
