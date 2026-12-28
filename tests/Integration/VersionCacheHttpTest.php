@@ -71,8 +71,6 @@ final class VersionCacheHttpTest extends IntegrationTestCase
 
         $missing = Http::get('http://localhost/plugins/monplugin/front/does-not-exist.php', [], 5);
         $this->assertSame(404, $missing['status']);
-        $this->assertIsString($missing['body']);
-        $this->assertIsArray($missing['headers']);
 
         $this->expectException(\Throwable::class);
         Http::get('http://monplugin-test.invalid/', [], 2);

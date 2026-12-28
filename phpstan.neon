@@ -11,3 +11,47 @@ parameters:
         - hook.php
         - setup.php
         - tests
+    # Chaque exception ne vaut que pour une version de GLPI (ou un cas précis) : reportUnmatched
+    # à false évite l'échec sur l'autre version.
+    ignoreErrors:
+        # GLPI 12 : Toolbox::getGuzzleClient() retiré du cœur ; branche appelée sous GLPI 11 seulement (src/Compat/Http.php).
+        -
+            identifier: staticMethod.notFound
+            message: '#Toolbox::getGuzzleClient\(\)#'
+            paths:
+                - src/Compat/Http.php
+            reportUnmatched: false
+        # GLPI 11 : Glpi\Toolbox\HttpClient n'existe pas ; branche appelée sous GLPI 12 seulement (src/Compat/Http.php).
+        -
+            identifier: class.notFound
+            message: '#Glpi\\Toolbox\\HttpClient#'
+            paths:
+                - src/Compat/Http.php
+            reportUnmatched: false
+        # isUrlSafe() existe en GLPI 11 et plus en GLPI 12 : le test method_exists() est la détection de version.
+        -
+            identifier: function.alreadyNarrowedType
+            message: '#method_exists\(\) with ''Toolbox'' and ''isUrlSafe''#'
+            paths:
+                - src/Compat/Http.php
+                - tests/Integration/VersionCacheHttpTest.php
+            reportUnmatched: false
+        # Modèle : Backup::NOT_SECRET_COLUMNS est vide ici, les plugins qui le copient le remplissent.
+        -
+            identifier: foreach.emptyArray
+            paths:
+                - tests/Unit/BackupRulesTest.php
+            reportUnmatched: false
+        # Même raison (liste vide dans le modèle).
+        -
+            identifier: method.alreadyNarrowedType
+            message: '#assertIsArray\(\) with array\{\}#'
+            paths:
+                - tests/Unit/BackupRulesTest.php
+            reportUnmatched: false
+        # Modèle : CronTasks::TASKS est vide ici, les plugins qui le copient le remplissent.
+        -
+            identifier: foreach.emptyArray
+            paths:
+                - tests/Unit/CronTasksTest.php
+            reportUnmatched: false
